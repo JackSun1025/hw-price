@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>网页交互组件演示</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f6f7f9; color: #1a1a1a; }
+  .head { padding: 24px 32px; background: #fff; border-bottom: 1px solid #eee; }
+  .head h1 { margin: 0 0 6px; font-size: 22px; }
+  .head p { margin: 0; color: #888; font-size: 13px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 32px 80px; display: grid; gap: 16px; }
+  .card { background: #fff; border: 1px solid #ececf0; border-radius: 14px; padding: 20px 22px; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .en { color: #5b6bff; font-family: ui-monospace, monospace; font-size: 13px; }
+  .card .desc { color: #666; font-size: 13px; margin: 8px 0 14px; line-height: 1.6; }
+  .card .demo { min-height: 80px; background: #fafbfc; border: 1px dashed #ddd; border-radius: 10px; padding: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  button { padding: 8px 16px; border: 1px solid #ddd; border-radius: 8px; background: #fff; cursor: pointer; font-size: 13px; }
+  button:hover { background: #f4f5f7; }
+  button.primary { background: #5b6bff; border-color: #5b6bff; color: #fff; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 5px; background: #eef0ff; color: #5b6bff; }
+
+  /* Modal */
+  .mask { position: fixed; inset: 0; background: rgba(20,20,30,.45); display: none; align-items: center; justify-content: center; z-index: 100; }
+  .mask.on { display: flex; }
+  .modal-box { background: #fff; border-radius: 14px; padding: 26px 28px; width: 360px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .modal-box h3 { margin: 0 0 8px; font-size: 17px; }
+  .modal-box p { margin: 0 0 20px; color: #666; font-size: 13px; }
+  .modal-box .row { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* Drawer */
+  .drawer { position: fixed; top: 0; right: -360px; width: 360px; height: 100%; background: #fff; box-shadow: -8px 0 30px rgba(0,0,0,.12); transition: right .25s; z-index: 90; padding: 24px; }
+  .drawer.on { right: 0; }
+  .drawer h3 { margin: 0 0 16px; }
+
+  /* Popover */
+  .pop-anchor { position: relative; display: inline-block; }
+  .pop { position: absolute; top: calc(100% + 8px); left: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.12); min-width: 160px; display: none; z-index: 50; }
+  .pop.on { display: block; }
+  .pop .item { padding: 8px 10px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+  .pop .item:hover { background: #f4f5f7; }
+
+  /* Toast */
+  .toast-wrap { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+  .toast { background: #1f2329; color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.2); animation: tin .2s; }
+  @keyframes tin { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+  /* Skeleton */
+  .sk { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .sk .line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #eee 25%, #f7f7f7 37%, #eee 63%); background-size: 400% 100%; animation: shimmer 1.4s infinite; }
+  .sk .line.w60 { width: 60%; }
+  .sk .line.w40 { width: 40%; }
+  @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+  /* Command Palette */
+  .cmd-mask { position: fixed; inset: 0; background: rgba(20,20,30,.4); display: none; align-items: flex-start; justify-content: center; padding-top: 15vh; z-index: 150; }
+  .cmd-mask.on { display: flex; }
+  .cmd { width: 520px; background: #fff; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
+  .cmd input { width: 100%; padding: 16px 20px; border: none; outline: none; font-size: 15px; border-bottom: 1px solid #eee; }
+  .cmd .list { padding: 8px; }
+  .cmd .li { padding: 10px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; }
+  .cmd .li:hover, .cmd .li.on { background: #eef0ff; color: #5b6bff; }
+  .cmd .li kbd { font-size: 11px; color: #999; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>网页交互组件演示</h1>
+  <p>6 个常用组件：点按钮看效果</p>
+</div>
+<div class="wrap">
+  <div class="card">
+    <h2>1. Modal 模态弹窗 <span class="en">Modal</span></h2>
+    <div class="desc">屏幕中间一个框 + 遮罩，挡住其他操作，必须处理完才能继续。<b>用于：删除确认、支付提交。</b></div>
+    <div class="demo"><button class="primary" onclick="document.getElementById('mask').classList.add('on')">删除项目</button></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Drawer 抽屉面板 <span class="en">Drawer</span></h2>
+    <div class="desc">从屏幕边缘滑出，比弹窗轻，能装更多信息。<b>用于：详情编辑、筛选条件、消息列表。</b></div>
+    <div class="demo"><button onclick="document.getElementById('drawer').classList.add('on')">打开详情</button></div>
+  </div>
+
+  <div class="card">
+    <h2>3. Popover 气泡弹层 <span class="en">Popover</span></h2>
+    <div class="desc">点按钮后旁边冒出的小浮层，贴着触发点。<b>用于：筛选菜单、用户菜单、快速设置。</b></div>
+    <div class="demo">
+      <div class="pop-anchor">
+        <button onclick="document.getElementById('pop').classList.toggle('on')">筛选 ▾</button>
+        <div class="pop" id="pop">
+          <div class="item" onclick="closePop()">已支付</div>
+          <div class="item" onclick="closePop()">近 7 天</div>
+          <div class="item" onclick="closePop()">高优先级</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. Toast 轻提示 <span class="en">Toast</span></h2>
+    <div class="desc">一闪而过的小条，不挡操作、自动消失。<b>用于：保存成功、复制成功、网络异常。</b></div>
+    <div class="demo"><button onclick="toast('已保存')">保存</button><button onclick="toast('已复制到剪贴板')">复制</button></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Skeleton 骨架屏 <span class="en">Skeleton</span></h2>
+    <div class="desc">加载前的灰块占位，比转圈 Loading 更高级，用户能预判内容结构。<b>用于：列表加载、详情页加载。</b></div>
+    <div class="demo">
+      <div class="sk">
+        <div class="line"></div>
+        <div class="line w60"></div>
+        <div class="line w40"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. Command Palette 命令面板 <span class="en">Command Palette</span></h2>
+    <div class="desc">按快捷键弹出的搜索框，输入关键词找功能/页面/命令。<b>用于：功能多的工具、后台、编辑器。</b></div>
+    <div class="demo"><button onclick="openCmd()">打开命令面板（Ctrl+K）</button></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="mask" id="mask">
+  <div class="modal-box">
+    <h3>确认删除此项目？</h3>
+    <p>删除后无法恢复</p>
+    <div class="row">
+      <button onclick="document.getElementById('mask').classList.remove('on')">取消</button>
+      <button class="primary" onclick="document.getElementById('mask').classList.remove('on'); toast('已删除')">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <h3>商品详情</h3>
+  <p style="color:#666;font-size:13px;line-height:1.8">这里可以放更多信息：规格、价格、库存、评价……<br>抽屉不会挡住整个页面，可以边看边操作。</p>
+  <button onclick="document.getElementById('drawer').classList.remove('on')" style="margin-top:20px">关闭</button>
+</div>
+
+<!-- Toast 容器 -->
+<div class="toast-wrap" id="toasts"></div>
+
+<!-- Command Palette -->
+<div class="cmd-mask" id="cmdMask" onclick="if(event.target===this)closeCmd()">
+  <div class="cmd">
+    <input id="cmdInput" placeholder="输入命令或搜索…" oninput="filterCmd()">
+    <div class="list" id="cmdList">
+      <div class="li on"><span>新建项目</span><kbd>N</kbd></div>
+      <div class="li"><span>打开设置</span><kbd>S</kbd></div>
+      <div class="li"><span>切换主题</span><kbd>T</kbd></div>
+      <div class="li"><span>查看文档</span><kbd>D</kbd></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+function closePop() { document.getElementById('pop').classList.remove('on'); }
+function openCmd() {
+  document.getElementById('cmdMask').classList.add('on');
+  setTimeout(() => document.getElementById('cmdInput').focus(), 50);
+}
+function closeCmd() { document.getElementById('cmdMask').classList.remove('on'); }
+function filterCmd() {
+  const q = document.getElementById('cmdInput').value.toLowerCase();
+  document.querySelectorAll('#cmdList .li').forEach(li => {
+    li.style.display = li.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+}
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') { closeCmd(); closePop(); document.getElementById('mask').classList.remove('on'); document.getElementById('drawer').classList.remove('on'); }
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.pop-anchor')) closePop();
+});
+</script>
+</body>
+</html>
