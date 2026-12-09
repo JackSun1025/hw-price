@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>网页 UI 组件知识库</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --bg:#f6f7f9; --card:#fff; --line:#ececf0; --text:#1a1a1a; --muted:#8a8f98; --accent:#5b6bff; --soft:#eef0ff; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+  .head { padding:28px 32px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+  .head h1 { margin:0 0 6px; font-size:22px; }
+  .head p { margin:0; color:var(--muted); font-size:13px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 32px 80px; }
+  .sec { margin-bottom:28px; }
+  .sec h2 { font-size:16px; margin:0 0 12px; padding-left:10px; border-left:3px solid var(--accent); }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:12px; }
+  .item .t { display:flex; align-items:baseline; gap:10px; margin-bottom:6px; }
+  .item .t b { font-size:14.5px; }
+  .item .t .en { color:var(--accent); font-family:ui-monospace,monospace; font-size:12px; }
+  .item .d { color:#666; font-size:13px; line-height:1.7; }
+  .item .u { color:var(--muted); font-size:12px; margin-top:6px; }
+  .item .u b { color:var(--accent); }
+  .demo { margin-top:10px; background:#fafbfc; border:1px dashed #ddd; border-radius:8px; padding:12px; font-size:13px; }
+  button { padding:6px 14px; border:1px solid #ddd; border-radius:7px; background:#fff; cursor:pointer; font-size:12px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:5px; background:var(--soft); color:var(--accent); font-size:11px; margin-right:6px; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  td,th { border-bottom:1px solid #eee; padding:6px 8px; text-align:left; }
+</style>
+</head>
+<body>
+<div class="head">
+  <h1>网页 UI 组件知识库</h1>
+  <p>按用途分类，跟 AI 提需求时直接叫名字</p>
+</div>
+<div class="wrap">
+
+  <div class="sec">
+    <h2>反馈类（告诉用户"发生了什么"）</h2>
+
+    <div class="item">
+      <div class="t"><b>模态弹窗</b><span class="en">Modal</span></div>
+      <div class="d">中间弹框 + 遮罩，挡住其他操作，必须处理完才能继续。</div>
+      <div class="u">用：删除确认、支付、重要决策 <b>· 你工作看板里的"删除项目"确认框就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>轻提示</b><span class="en">Toast</span></div>
+      <div class="d">一闪而过的小条，不挡操作，几秒自动消失。</div>
+      <div class="u">用：保存成功、复制成功、失败提示</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>气泡确认</b><span class="en">Popconfirm</span></div>
+      <div class="d">点删除按钮后，按钮旁边冒出"确定吗？"的小气泡，比 Modal 轻。</div>
+      <div class="u">用：列表行内删除、轻量确认</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>骨架屏</b><span class="en">Skeleton</span></div>
+      <div class="d">加载前的灰块占位，形状模仿真实内容。</div>
+      <div class="u">用：列表加载、卡片加载、详情加载</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>加载中</b><span class="en">Spinner / Loading</span></div>
+      <div class="d">转圈或旋转动画。</div>
+      <div class="u">用：按钮提交中、页面初始化</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>进度条</b><span class="en">Progress</span></div>
+      <div class="d">一条横杠显示完成百分比。</div>
+      <div class="u">用：上传、下载、任务进度</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>空状态</b><span class="en">Empty</span></div>
+      <div class="d">没数据时显示的插画 + 说明。</div>
+      <div class="u">用：搜索无结果、列表为空</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>横幅提醒</b><span class="en">Banner / Alert</span></div>
+      <div class="d">页面顶部一条通栏提醒，带图标和关闭按钮。</div>
+      <div class="u">用：系统维护通知、重要公告</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>结果页</b><span class="en">Result</span></div>
+      <div class="d">操作完成后的整页反馈（成功/失败图标 + 说明 + 按钮）。</div>
+      <div class="u">用：支付成功、提交完成</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>浮层类（点一下冒出来的）</h2>
+
+    <div class="item">
+      <div class="t"><b>气泡弹层</b><span class="en">Popover</span></div>
+      <div class="d">点按钮后旁边冒出的小浮层，带小箭头，能交互。</div>
+      <div class="u">用：筛选菜单、用户菜单、颜色选择</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>文字提示</b><span class="en">Tooltip</span></div>
+      <div class="d">鼠标悬停时出现的一小句说明，不能交互。</div>
+      <div class="u">用：图标含义、字段解释 <b>· 你工作看板卡片右上角的 ⓘ 就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>下拉菜单</b><span class="en">Dropdown</span></div>
+      <div class="d">点击展开的选项列表。</div>
+      <div class="u">用：操作菜单、排序选择</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>右键菜单</b><span class="en">Context Menu</span></div>
+      <div class="d">右键点击弹出的菜单。</div>
+      <div class="u">用：文件管理、表格行操作</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>导航类（切换位置）</h2>
+
+    <div class="item">
+      <div class="t"><b>标签页</b><span class="en">Tabs</span></div>
+      <div class="d">一排标签，点哪个显示哪个内容。</div>
+      <div class="u">用：同一页面的不同视图 <b>· 你工作看板的"库存动作/供应商看板/30天看板"就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>抽屉面板</b><span class="en">Drawer</span></div>
+      <div class="d">从屏幕边缘滑出的面板，不离开当前页。</div>
+      <div class="u">用：详情编辑、筛选面板</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>面包屑</b><span class="en">Breadcrumb</span></div>
+      <div class="d">显示"首页 > 分类 > 详情"的路径。</div>
+      <div class="u">用：层级深的页面</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>侧边栏 / 导航菜单</b><span class="en">Sidebar / Menu</span></div>
+      <div class="d">左侧竖排导航。</div>
+      <div class="u">用：后台管理、多模块应用</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>命令面板</b><span class="en">Command Palette</span></div>
+      <div class="d">按 Ctrl+K 弹出的搜索框，输命令快速跳转。</div>
+      <div class="u">用：功能多的工具、编辑器</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>分页</b><span class="en">Pagination</span></div>
+      <div class="d">翻页控件（上一页/页码/下一页/每页条数）。</div>
+      <div class="u">用：长列表 <b>· 你工作看板"命中 16,008 行"下面如果分页就是</b></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>数据展示类（放内容）</h2>
+
+    <div class="item">
+      <div class="t"><b>表格</b><span class="en">Table</span></div>
+      <div class="d">行列数据，带排序、筛选、分页、固定表头。</div>
+      <div class="u">用：明细列表、报表 <b>· 你工作看板最下面的明细表就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>卡片</b><span class="en">Card</span></div>
+      <div class="d">带边框/阴影的方块容器，装一组信息。</div>
+      <div class="u">用：商品卡、统计卡、入口卡 <b>· 你工作看板上面那一片"427 条/113 条"的方块就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>统计数值</b><span class="en">Statistic</span></div>
+      <div class="d">一个大数字 + 标题 + 趋势箭头。</div>
+      <div class="u">用：总销售额、今日新增、KPI</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>列表</b><span class="en">List</span></div>
+      <div class="d">一列条目，每条有标题/描述/操作。</div>
+      <div class="u">用：消息、评论、任务</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>标签</b><span class="en">Tag / Badge</span></div>
+      <div class="d">小色块文字，标记状态/分类。</div>
+      <div class="u">用：状态标记、分类 <b>· 你工作看板卡片下的"A1/B2"小方块就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>折叠面板</b><span class="en">Accordion / Collapse</span></div>
+      <div class="d">点标题展开/收起内容块。</div>
+      <div class="u">用：FAQ、分组设置</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>时间线</b><span class="en">Timeline</span></div>
+      <div class="d">竖排时间点 + 事件。</div>
+      <div class="u">用：物流轨迹、操作日志</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>走马灯</b><span class="en">Carousel</span></div>
+      <div class="d">轮播图，自动切换或手动左右翻。</div>
+      <div class="u">用：首页 banner、图片展示</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>表单输入类</h2>
+
+    <div class="item">
+      <div class="t"><b>输入框</b><span class="en">Input</span></div>
+      <div class="d">单行文字输入。</div>
+      <div class="u">用：名称、搜索、账号</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>文本域</b><span class="en">Textarea</span></div>
+      <div class="d">多行文字输入。</div>
+      <div class="u">用：备注、描述</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>下拉选择</b><span class="en">Select</span></div>
+      <div class="d">点击展开选项列表单选/多选。</div>
+      <div class="u">用：分类筛选、状态选择 <b>· 你工作看板选"已支付/近7天"就是</b></div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>单选框</b><span class="en">Radio</span></div>
+      <div class="d">一组选项里选一个。</div>
+      <div class="u">用：性别、配送方式</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>复选框</b><span class="en">Checkbox</span></div>
+      <div class="d">一组选项里选多个。</div>
+      <div class="u">用：筛选条件、批量选择</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>开关</b><span class="en">Switch</span></div>
+      <div class="d">滑动切换开/关。</div>
+      <div class="u">用：设置项、功能启用</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>日期选择</b><span class="en">DatePicker</span></div>
+      <div class="d">弹日历选日期。</div>
+      <div class="u">用：时间范围筛选、预约</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>步进器</b><span class="en">Stepper / InputNumber</span></div>
+      <div class="d">数字输入 + 加减按钮。</div>
+      <div class="u">用：数量、件数</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>滑块</b><span class="en">Slider</span></div>
+      <div class="d">拖动选择数值范围。</div>
+      <div class="u">用：价格区间、音量</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>文件上传</b><span class="en">Upload</span></div>
+      <div class="d">选文件/拖拽上传，显示进度。</div>
+      <div class="u">用：传图片、传文档</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>表单</b><span class="en">Form</span></div>
+      <div class="d">把输入项 + 校验 + 提交按钮包在一起。</div>
+      <div class="u">用：登录、注册、新建条目</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>布局类</h2>
+
+    <div class="item">
+      <div class="t"><b>栅格布局</b><span class="en">Grid / Row / Col</span></div>
+      <div class="d">把空间切成 12 列或任意比例。</div>
+      <div class="u">用：响应式排版</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>分割线</b><span class="en">Divider</span></div>
+      <div class="d">一条横线，分隔内容。</div>
+      <div class="u">用：区块之间</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>吸顶</b><span class="en">Affix / Sticky</span></div>
+      <div class="d">滚动时固定在顶部/侧边。</div>
+      <div class="u">用：表头、导航栏</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>响应式断点</b><span class="en">Breakpoint</span></div>
+      <div class="d">不同屏幕宽度显示不同布局（手机/平板/桌面）。</div>
+      <div class="u">用：移动端适配</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>其他常见</h2>
+
+    <div class="item">
+      <div class="t"><b>拖动排序</b><span class="en">Drag & Drop / Sortable</span></div>
+      <div class="d">按住拖动交换位置。</div>
+      <div class="u">用：看板卡片、列表排序</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>对比</b><span class="en">Diff / Compare</span></div>
+      <div class="d">并排或高亮显示两版差异。</div>
+      <div class="u">用：版本对比、代码 diff</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>复制到剪贴板</b><span class="en">Copy</span></div>
+      <div class="d">点击小图标复制文本。</div>
+      <div class="u">用：短链、订单号</div>
+    </div>
+
+    <div class="item">
+      <div class="t"><b>筛选器</b><span class="en">Filter</span></div>
+      <div class="d">多条件组合筛选（品牌/价格/状态…）。</div>
+      <div class="u">用：列表筛选 <b>· 你工作看板左边那一堆"品牌/价格/显卡芯片"就是</b></div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
