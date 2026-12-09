@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>肥鹅合成 · 无限体力版</title>
+<style>
+  :root{
+    --bg:#f7efe2; --panel:#fffaf1; --ink:#3d3128; --sub:#8a7a68;
+    --line:#e6d8c3; --accent:#f0a13c; --accent2:#e2734a; --good:#4fa86b;
+    --cell:#f1e5d3; --cell2:#e9dcc6;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:
+      radial-gradient(circle at 20% 10%, #fff7ea 0%, transparent 45%),
+      radial-gradient(circle at 80% 90%, #ffe9cf 0%, transparent 50%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex; justify-content:center; padding:18px 14px 28px;
+    user-select:none;
+  }
+  #app{width:100%; max-width:760px;}
+  header{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
+  h1{font-size:19px; margin:0; letter-spacing:.5px;}
+  h1 small{font-weight:400; color:var(--sub); font-size:12px; margin-left:6px;}
+  .stats{margin-left:auto; display:flex; gap:8px;}
+  .pill{
+    background:var(--panel); border:1px solid var(--line); border-radius:999px;
+    padding:6px 12px; font-size:13px; display:flex; align-items:center; gap:6px;
+    box-shadow:0 1px 0 rgba(120,90,50,.08);
+  }
+  .pill b{font-variant-numeric:tabular-nums;}
+  #energy{color:var(--accent2); font-weight:700; font-size:15px;}
+
+  .boardwrap{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px;
+    padding:10px; box-shadow:0 8px 24px rgba(150,110,60,.10);
+    margin-bottom:12px;
+  }
+  #board{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:7px;
+  }
+  .cell{
+    position:relative; aspect-ratio:1/1; border-radius:13px;
+    background:linear-gradient(180deg,var(--cell),var(--cell2));
+    border:1px solid #ddcdb5;
+    display:flex; align-items:center; justify-content:center;
+    cursor:grab; transition:transform .08s ease, box-shadow .12s ease;
+    overflow:hidden;
+  }
+  .cell.empty{cursor:default;}
+  .cell.over{outline:2px dashed var(--accent); outline-offset:-3px;}
+  .cell.pop{animation:pop .26s ease;}
+  @keyframes pop{0%{transform:scale(.7)} 60%{transform:scale(1.12)} 100%{transform:scale(1)}}
+  .item{
+    width:100%; height:100%; border-radius:12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1px; pointer-events:none;
+  }
+  .item .num{font-size:clamp(20px,6vw,34px); line-height:1; font-weight:800; color:rgba(255,255,255,.96); text-shadow:0 2px 4px rgba(0,0,0,.18);}
+  .item .lv{
+    font-size:10px; color:#fff; background:rgba(0,0,0,.22);
+    padding:0 5px; border-radius:999px; letter-spacing:.5px;
+  }
+  .item .nm{font-size:9px; color:rgba(0,0,0,.55); max-width:96%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+  .row{display:flex; gap:10px; align-items:stretch; flex-wrap:wrap;}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:10px 12px; box-shadow:0 6px 18px rgba(150,110,60,.08);
+  }
+  #orders{flex:1 1 420px;}
+  .card h2{
+    font-size:12px; margin:0 0 8px; color:var(--sub); font-weight:600;
+    letter-spacing:1.5px; display:flex; align-items:center; gap:8px;
+  }
+  .card h2::after{content:""; flex:1; height:1px; background:var(--line);}
+  .order{
+    display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:12px;
+    background:#fdf6ea; border:1px solid #efe0c9; margin-bottom:7px;
+    cursor:pointer; transition:.12s;
+  }
+  .order:hover{background:#fff; border-color:var(--accent);}
+  .order.ready{background:#f2fbef; border-color:#bfe3c4;}
+  .order .need{display:flex; gap:4px; flex:1; flex-wrap:wrap;}
+  .req{
+    display:flex; align-items:center; gap:2px; background:#fff; border:1px solid var(--line);
+    border-radius:9px; padding:2px 6px 2px 4px; font-size:12px;
+  }
+  .req .rl{font-weight:800; font-size:14px; color:#c2703a; min-width:12px; text-align:center;}
+  .req .rn{font-size:10.5px; color:#8a7a68;}
+  .req .q{color:var(--sub); font-size:11px;}
+  .order .reward{font-size:12px; color:#9a7c3e; white-space:nowrap; font-weight:600;}
+  .order .reward b{color:var(--accent2);}
+  .order.done{opacity:.35; pointer-events:none;}
+
+  #side{flex:0 1 220px; display:flex; flex-direction:column; gap:10px;}
+  .btn{
+    border:0; border-radius:12px; padding:10px 12px; font-size:14px; font-weight:600;
+    background:linear-gradient(180deg,#ffb95e,#f0a13c); color:#fff; cursor:pointer;
+    box-shadow:0 3px 0 #cf8327, 0 6px 14px rgba(240,161,60,.3);
+    transition:.1s; width:100%;
+  }
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 #cf8327;}
+  .btn:disabled{filter:grayscale(.7); opacity:.6; cursor:default;}
+  .btn.ghost{
+    background:#fff; color:var(--ink); box-shadow:0 2px 0 #e0d2bd, 0 4px 10px rgba(150,110,60,.08);
+    border:1px solid var(--line);
+  }
+  .btn.ghost:active{box-shadow:0 0 0 #e0d2bd;}
+  .hint{font-size:11.5px; color:var(--sub); line-height:1.7; text-align:center; margin-top:4px;}
+  .energybar{
+    height:7px; border-radius:99px; background:#eadfcb; overflow:hidden; margin:8px 0 4px;
+  }
+  .energybar i{display:block; height:100%; width:100%; background:linear-gradient(90deg,#7fc98c,#4fa86b);}
+  #toast{
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(10px);
+    background:rgba(61,49,40,.92); color:#fff8ec; padding:9px 16px; border-radius:99px;
+    font-size:13px; opacity:0; pointer-events:none; transition:.22s; z-index:99;
+  }
+  #toast.on{opacity:1; transform:translateX(-50%) translateY(0);}
+  @media (max-width:620px){
+    #board{gap:5px;}
+    .item .nm{display:none;}
+    .item .emo{font-size:clamp(16px,6vw,24px);}
+    #side{flex:1 1 100%; flex-direction:row; flex-wrap:wrap;}
+    #side .card{flex:1 1 auto;}
+    .stats{width:100%; margin-left:0;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>肥鹅合成<small>无限体力版</small></h1>
+    <div class="stats">
+      <div class="pill">💰 <b id="coins">0</b></div>
+      <div class="pill">Lv <b id="level">1</b></div>
+      <div class="pill">⚡ <span id="energy">∞</span></div>
+    </div>
+  </header>
+
+  <div class="boardwrap">
+    <div id="board"></div>
+  </div>
+
+  <div class="row">
+    <div class="card" id="orders">
+      <h2>订单 · 交了就给钱</h2>
+      <div id="orderlist"></div>
+    </div>
+    <div id="side">
+      <div class="card">
+        <h2>体力</h2>
+        <div class="energybar"><i></i></div>
+        <div style="font-size:12px;color:var(--sub);line-height:1.7">
+          无限。合到天荒地老也不掉一点。
+        </div>
+      </div>
+      <div class="card">
+        <button class="btn" id="buyBtn">买个 1 级 · <span id="buyCost">10</span>💰</button>
+        <button class="btn ghost" id="refreshBtn" style="margin-top:8px">刷新订单</button>
+        <div class="hint">两个一样的拖到一起，合成上一级</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const COLS = 6, ROWS = 5;
+const CHAIN = [
+  ['🥚','鸡蛋'], ['🍳','煎蛋'], ['🥪','三明治'], ['🍔','汉堡'], ['🍟','薯条'],
+  ['🍕','披萨'], ['🌮','塔可'], ['🍜','拉面'], ['🍲','火锅'], ['🍰','蛋糕'],
+  ['🎂','大蛋糕'], ['🏆','金奖大餐'], ['👑','传说大餐']
+];
+const MAX = CHAIN.length;
+const HUES = ['#f6d98a','#f2c47c','#efae6e','#ea9a63','#e5855a','#dd7153',
+              '#d05f58','#c25061','#b0446b','#9c3a74','#88307b','#74277f','#602083'];
+
+const state = {
+  grid: new Array(COLS*ROWS).fill(null),   // {lv, id}
+  coins: 60,
+  xp: 0,
+  level: 1,
+  orders: [],
+  nextId: 1,
+};
+let dragIdx = null;
+
+const $ = s => document.querySelector(s);
+const boardEl = $('#board');
+const toastEl = $('#toast');
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastEl._t);
+  toastEl._t = setTimeout(()=>toastEl.classList.remove('on'), 1400);
+}
+function cost(){ return 10 + state.level * 2; }
+function lvName(lv){ return CHAIN[lv-1] ? CHAIN[lv-1][1] : ('Lv'+lv); }
+function lvEmo(lv){ return CHAIN[lv-1] ? CHAIN[lv-1][0] : '❔'; }
+function hue(lv){ return HUES[Math.min(HUES.length-1, lv-1)]; }
+
+/* ---------------- 渲染 ---------------- */
+function buildBoard(){
+  boardEl.innerHTML = '';
+  for (let i=0;i<COLS*ROWS;i++){
+    const d = document.createElement('div');
+    d.className = 'cell';
+    d.dataset.i = i;
+    d.addEventListener('dragover', e=>{ e.preventDefault(); if(dragIdx!==null) d.classList.add('over'); });
+    d.addEventListener('dragleave', ()=> d.classList.remove('over'));
+    d.addEventListener('drop', e=>{ e.preventDefault(); d.classList.remove('over'); onDrop(i); });
+    d.addEventListener('click', ()=> onClickCell(i));
+    boardEl.appendChild(d);
+  }
+  render();
+}
+
+function render(){
+  const cells = boardEl.children;
+  for (let i=0;i<cells.length;i++){
+    const c = cells[i];
+    const it = state.grid[i];
+    c.className = 'cell' + (it ? '' : ' empty');
+    c.innerHTML = '';
+    if (it){
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.style.background = `linear-gradient(165deg, ${hue(it.lv)}, ${shade(hue(it.lv), -18)})`;
+      div.innerHTML = `<div class="num">${it.lv}</div>`
+        + `<div class="lv">${lvName(it.lv)}</div>`;
+      c.appendChild(div);
+      c.draggable = true;
+      c.ondragstart = (e)=>{ dragIdx = i; e.dataTransfer.setData('text/plain', String(i)); };
+      c.ondragend = ()=>{ dragIdx = null; };
+    } else {
+      c.draggable = false;
+      c.ondragstart = null;
+    }
+  }
+  $('#coins').textContent = state.coins;
+  $('#level').textContent = state.level;
+  $('#buyCost').textContent = cost();
+  $('#buyBtn').disabled = state.coins < cost();
+  renderOrders();
+  save();
+}
+
+function shade(hex, pct){
+  const n = parseInt(hex.slice(1),16);
+  let r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  r = Math.max(0,Math.min(255, r + Math.round(255*pct/100)));
+  g = Math.max(0,Math.min(255, g + Math.round(255*pct/100)));
+  b = Math.max(0,Math.min(255, b + Math.round(255*pct/100)));
+  return `rgb(${r},${g},${b})`;
+}
+
+/* ---------------- 交互 ---------------- */
+function emptyIdx(){
+  const arr = [];
+  state.grid.forEach((v,i)=>{ if(!v) arr.push(i); });
+  return arr;
+}
+
+function spawn(lv){
+  const e = emptyIdx();
+  if (!e.length){ toast('格子满了，先交个订单'); return false; }
+  const i = e[Math.floor(Math.random()*e.length)];
+  state.grid[i] = { lv, id: state.nextId++ };
+  render();
+  pop(i);
+  return true;
+}
+function pop(i){
+  const c = boardEl.children[i];
+  if (!c) return;
+  c.classList.add('pop');
+  setTimeout(()=>c.classList.remove('pop'), 280);
+}
+
+function onDrop(to){
+  const from = dragIdx;
+  dragIdx = null;
+  if (from === null || from === to) { render(); return; }
+  const a = state.grid[from], b = state.grid[to];
+  if (!a) return;
+  if (!b){ state.grid[to] = a; state.grid[from] = null; render(); return; }
+  if (b.lv === a.lv && a.lv < MAX){
+    state.grid[to] = { lv: a.lv + 1, id: state.nextId++ };
+    state.grid[from] = null;
+    addXp(a.lv + 1);
+    render();
+    pop(to);
+    if (a.lv + 1 >= MAX){ toast('合到头了，传说大餐'); }
+    else if ((a.lv+1) % 3 === 0) toast(`合出 ${lvName(a.lv+1)}`);
+    return;
+  }
+  render();
+}
+
+function onClickCell(i){
+  const it = state.grid[i];
+  if (!it) return;
+  // 点两下：第一次选中，第二次……这里做成「点一下提示」
+  toast(`${lvName(it.lv)} · Lv${it.lv}`);
+}
+
+function addXp(n){
+  state.xp += n * 2;
+  const need = 40 + state.level * 25;
+  if (state.xp >= need){
+    state.xp -= need;
+    state.level++;
+    toast(`升级！Lv${state.level}`);
+  }
+}
+
+/* ---------------- 订单 ---------------- */
+function makeOrder(){
+  const lvlCap = Math.min(MAX - 2, 3 + Math.floor(state.level / 2));
+  const lv = 1 + Math.floor(Math.random() * Math.max(1, lvlCap));
+  const qty = Math.random() < .55 ? 1 : 2;
+  const reward = Math.round((8 * Math.pow(1.85, lv-1)) * qty);
+  const xp = Math.round(reward / 3);
+  return {
+    id: state.nextId++,
+    items: [{ lv, qty }],
+    reward, xp, done: false,
+  };
+}
+
+function ensureOrders(){
+  while (state.orders.filter(o=>!o.done).length < 3){
+    state.orders.push(makeOrder());
+  }
+}
+
+function countOf(lv){
+  return state.grid.reduce((s,it)=> s + (it && it.lv===lv ? 1 : 0), 0);
+}
+
+function renderOrders(){
+  ensureOrders();
+  const list = $('#orderlist');
+  list.innerHTML = '';
+  state.orders.forEach((o, oi)=>{
+    if (o.done) return;
+    const ready = o.items.every(r => countOf(r.lv) >= r.qty);
+    const div = document.createElement('div');
+    div.className = 'order' + (ready ? ' ready' : '');
+    div.innerHTML = `<div class="need">`
+      + o.items.map(r=>`<span class="req"><span class="rl">${r.lv}</span><span class="rn">${lvName(r.lv)}</span><span class="q">×${r.qty}</span></span>`).join('')
+      + `</div><div class="reward">+<b>${o.reward}</b>💰</div>`;
+    div.onclick = ()=> claimOrder(oi);
+    list.appendChild(div);
+  });
+}
+
+function claimOrder(oi){
+  const o = state.orders[oi];
+  if (!o || o.done) return;
+  if (!o.items.every(r => countOf(r.lv) >= r.qty)){
+    toast('东西还不够');
+    return;
+  }
+  for (const r of o.items){
+    let need = r.qty;
+    for (let i=0;i<state.grid.length && need>0;i++){
+      const it = state.grid[i];
+      if (it && it.lv === r.lv){ state.grid[i] = null; need--; }
+    }
+  }
+  o.done = true;
+  state.coins += o.reward;
+  addXp(o.xp);
+  toast(`交货 +${o.reward}💰`);
+  // 清掉已完成，补一个新订单
+  state.orders = state.orders.filter(x=>!x.done);
+  render();
+}
+
+/* ---------------- 存档 ---------------- */
+const KEY = 'fatgoose-merge-v1';
+function save(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      grid: state.grid, coins: state.coins, xp: state.xp,
+      level: state.level, orders: state.orders, nextId: state.nextId
+    }));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d && Array.isArray(d.grid) && d.grid.length === COLS*ROWS){
+      Object.assign(state, d);
+    }
+  }catch(e){}
+}
+
+/* ---------------- 启动 ---------------- */
+$('#buyBtn').onclick = ()=>{
+  if (state.coins < cost()) return;
+  if (!emptyIdx().length){ toast('格子满了'); return; }
+  state.coins -= cost();
+  spawn(1);
+};
+$('#refreshBtn').onclick = ()=>{
+  state.orders = [];
+  render();
+  toast('订单换了');
+};
+
+load();
+if (!state.grid.some(Boolean)){
+  // 开局：给几个 1、2 级
+  for (let i=0;i<10;i++) spawn(1);
+  for (let i=0;i<3;i++) spawn(2);
+  spawn(3);
+}
+buildBoard();
+ensureOrders();
+render();
+</script>
+</body>
+</html>
