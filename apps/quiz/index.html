@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f7f5f0">
+<title>能力自测</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #f7f5f0; color: #1f1f1f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.65;
+  }
+  #app { max-width: 640px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
+
+  /* 顶栏 */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(247,245,240,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e6e1d6; padding: 10px 16px 8px; }
+  .bar .row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #8a8378; }
+  .bar .prog { height: 4px; background: #e6e1d6; border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .bar .prog i { display: block; height: 100%; width: 0; background: #5b7a6b; border-radius: 2px; transition: width .3s; }
+
+  /* 主体 */
+  .main { flex: 1; padding: 22px 20px 140px; }
+  .mod { font-size: 12px; color: #8a8378; letter-spacing: .5px; margin-bottom: 10px; }
+  .q { font-size: 19px; line-height: 1.6; margin: 0 0 22px; font-weight: 500; }
+  .opts { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 14px 16px; border: 1.5px solid #e0dbd0; border-radius: 12px;
+    background: #fff; cursor: pointer; transition: all .15s;
+  }
+  .opt:active { transform: scale(.985); }
+  .opt .k {
+    flex: 0 0 22px; height: 22px; line-height: 22px; text-align: center;
+    border-radius: 50%; background: #f0ece3; color: #6b645a; font-size: 13px; font-weight: 600; margin-top: 1px;
+  }
+  .opt .t { flex: 1; font-size: 15.5px; }
+  .opt.sel { border-color: #5b7a6b; background: #f2f6f3; }
+  .opt.sel .k { background: #5b7a6b; color: #fff; }
+  .opt.right { border-color: #4a8f5e; background: #edf7f0; }
+  .opt.right .k { background: #4a8f5e; color: #fff; }
+  .opt.wrong { border-color: #c25b4e; background: #fdf0ee; }
+  .opt.wrong .k { background: #c25b4e; color: #fff; }
+  .opt.locked { cursor: default; }
+  .opt.locked:active { transform: none; }
+
+  /* 讲解 */
+  .explain { margin-top: 18px; padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #e6e1d6; display: none; }
+  .explain.show { display: block; }
+  .explain .h { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .explain .h.ok { color: #4a8f5e; }
+  .explain .h.no { color: #c25b4e; }
+  .explain p { margin: 0; font-size: 14.5px; color: #4a463f; }
+
+  /* 底部按钮 */
+  .foot { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(247,245,240,.96); backdrop-filter: blur(8px); border-top: 1px solid #e6e1d6; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); }
+  .foot .inner { max-width: 640px; margin: 0 auto; display: flex; gap: 10px; }
+  button {
+    flex: 1; padding: 14px; border: none; border-radius: 12px; font-size: 15.5px;
+    font-weight: 500; font-family: inherit; cursor: pointer; transition: all .15s;
+  }
+  button:active { transform: scale(.985); }
+  .btn-ghost { background: #ece7dc; color: #4a463f; flex: 0 0 88px; }
+  .btn-main { background: #5b7a6b; color: #fff; }
+  .btn-main:disabled { background: #c9c3b6; color: #f2efe9; }
+
+  /* 首页 */
+  .home { padding: 40px 24px; text-align: center; }
+  .home h1 { font-size: 24px; margin: 0 0 10px; font-weight: 600; }
+  .home .sub { color: #8a8378; font-size: 14px; margin-bottom: 36px; }
+  .stat { display: flex; justify-content: space-around; margin: 28px 0 40px; }
+  .stat div { text-align: center; }
+  .stat b { display: block; font-size: 26px; color: #5b7a6b; }
+  .stat span { font-size: 12.5px; color: #8a8378; }
+  .modlist { text-align: left; margin: 0 0 32px; }
+  .modrow { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #fff; border: 1px solid #e6e1d6; border-radius: 12px; margin-bottom: 8px; font-size: 15px; }
+  .modrow .n { color: #8a8378; font-size: 13px; }
+  .modrow.done { opacity: .55; }
+
+  /* 结果 */
+  .result { padding: 30px 22px 140px; }
+  .result h2 { font-size: 20px; margin: 0 0 20px; }
+  .rd { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ece7dc; font-size: 15px; }
+  .rd .s { font-weight: 600; }
+  .rdl { padding: 18px 0; }
+  .rdl .name { font-size: 15px; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .rdl .track { height: 8px; background: #e6e1d6; border-radius: 4px; overflow: hidden; }
+  .rdl .track i { display: block; height: 100%; background: #5b7a6b; border-radius: 4px; }
+  .hint { font-size: 13px; color: #8a8378; margin-top: 6px; }
+</style>
+</head>
+<body>
+<script src="questions-all.js?v=20261126"></script>
+<script>
+/* 题库加载兜底：万一单文件没加载出来，给出明确提示和重试入口 */
+window.addEventListener('load', function () {
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('/sw.js').catch(function () {}); } catch (e) {}
+  }
+  setTimeout(function () {
+    var got = (typeof QUESTIONS !== 'undefined' && Array.isArray(QUESTIONS)) ? QUESTIONS.length : 0;
+    if (got === 0) {
+      var app = document.getElementById('app');
+      if (app) app.insertAdjacentHTML('afterbegin',
+        '<div style="padding:12px 16px;background:#fff3e0;color:#8a5a00;font-size:14px">题库没加载出来，网络可能不稳，<a href="?r=' + Date.now() + '">点这里重试</a>。</div>');
+    } else if (got !== 1000) {
+      console.warn('题库数量：' + got + ' / 1000');
+    }
+  }, 500);
+});
+</script>
+<div id="app"></div>
+<script>
+/* ============ 数据 ============ */
+const MODULES = [
+  { id: 'terms',     name: '术语概念', desc: '先搞清名词是什么' },
+  { id: 'resources', name: '资源获取', desc: '找文件、找软件、判断靠不靠谱' },
+  { id: 'system',    name: '系统与环境', desc: '装系统、驱动、虚拟机' },
+  { id: 'network',   name: '网络', desc: '代理、DNS、局域网排查' },
+  { id: 'security',  name: '安全', desc: '病毒、钓鱼、密码、风险判断' },
+  { id: 'hardware',  name: '硬件', desc: '装机、升级、散热、故障' },
+  { id: 'office',    name: '办公软件', desc: 'Excel、PS、批量处理' },
+  { id: 'ai',        name: 'AI 工具', desc: '怎么问、怎么判断、怎么用' },
+  { id: 'ecom',      name: '电商运营', desc: '后台、数据、竞品、活动' },
+];
+
+/* 题库：从外部文件收集（可分多批） */
+const QUESTIONS = []
+  .concat(typeof QUESTIONS_TERMS1 !== 'undefined' ? QUESTIONS_TERMS1 : [])
+  .concat(typeof QUESTIONS_TERMS1B !== 'undefined' ? QUESTIONS_TERMS1B : [])
+  .concat(typeof QUESTIONS_TERMS2 !== 'undefined' ? QUESTIONS_TERMS2 : [])
+  .concat(typeof QUESTIONS_TERMS3 !== 'undefined' ? QUESTIONS_TERMS3 : [])
+  .concat(typeof QUESTIONS_TERMS4 !== 'undefined' ? QUESTIONS_TERMS4 : [])
+  .concat(typeof QUESTIONS_TERMS5 !== 'undefined' ? QUESTIONS_TERMS5 : [])
+  .concat(typeof QUESTIONS_TERMS6 !== 'undefined' ? QUESTIONS_TERMS6 : [])
+  .concat(typeof QUESTIONS_PART1 !== 'undefined' ? QUESTIONS_PART1 : [])
+  .concat(typeof QUESTIONS_PART2 !== 'undefined' ? QUESTIONS_PART2 : [])
+  .concat(typeof QUESTIONS_PART3 !== 'undefined' ? QUESTIONS_PART3 : [])
+  .concat(typeof QUESTIONS_PART4 !== 'undefined' ? QUESTIONS_PART4 : [])
+  .concat(typeof QUESTIONS_PART5 !== 'undefined' ? QUESTIONS_PART5 : [])
+  .concat(typeof QUESTIONS_PART6 !== 'undefined' ? QUESTIONS_PART6 : [])
+  .concat(typeof QUESTIONS_PART7 !== 'undefined' ? QUESTIONS_PART7 : [])
+  .concat(typeof QUESTIONS_PART8 !== 'undefined' ? QUESTIONS_PART8 : [])
+  .concat(typeof QUESTIONS_PART9 !== 'undefined' ? QUESTIONS_PART9 : [])
+  .concat(typeof QUESTIONS_PART10 !== 'undefined' ? QUESTIONS_PART10 : [])
+  .concat(typeof QUESTIONS_PART11 !== 'undefined' ? QUESTIONS_PART11 : [])
+  .concat(typeof QUESTIONS_PART12 !== 'undefined' ? QUESTIONS_PART12 : [])
+  .concat(typeof QUESTIONS_PART13 !== 'undefined' ? QUESTIONS_PART13 : [])
+  .concat(typeof QUESTIONS_PART14 !== 'undefined' ? QUESTIONS_PART14 : [])
+  .concat(typeof QUESTIONS_PART15 !== 'undefined' ? QUESTIONS_PART15 : []);
+
+/* ============ 状态 ============ */
+const KEY = 'apti_progress_v1';
+
+/* 进度码：每个人一个，互不覆盖。
+   优先用地址栏 ?u=；其次本机保存；都没有就生成一个并把地址栏改掉。
+   分享时请发不带 ?u= 的原始链接，对方会拿到自己的码。 */
+const REMOTE_U = (function () {
+  let tok = '';
+  try { tok = new URLSearchParams(location.search).get('u') || ''; } catch (e) {}
+  if (!tok) { try { tok = localStorage.getItem('apti_uid') || ''; } catch (e) {} }
+  if (!tok) {
+    tok = Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem('apti_uid', tok); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('u', tok);
+      history.replaceState(null, '', u.toString());
+    } catch (e) {}
+  }
+  return tok;
+})();
+
+let S = loadState();
+let remoteTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { answers: {}, idx: {}, done: {} };
+}
+function saveLocal() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function saveRemote() {
+  clearTimeout(remoteTimer);
+  remoteTimer = setTimeout(function () {
+    try {
+      fetch('/api/progress?u=' + encodeURIComponent(REMOTE_U), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(S),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+  }, 250);
+}
+function saveState() { saveLocal(); saveRemote(); }
+
+/* 打开时拉一次服务器进度：比本地多就用服务器的，比本地少就把本地推上去 */
+(function syncFromServer() {
+  try {
+    fetch('/api/progress?u=' + encodeURIComponent(REMOTE_U), { cache: 'no-store' })
+      .then(function (r) { return r.status === 200 ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.answers) return;
+        const localN = Object.keys(S.answers || {}).length;
+        const remoteN = Object.keys(d.answers || {}).length;
+        if (remoteN > localN) {
+          S = { answers: d.answers || {}, idx: d.idx || {}, done: d.done || {} };
+          saveLocal();
+          if (typeof renderHome === 'function') renderHome();
+        } else if (localN > remoteN) {
+          saveRemote();
+        }
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+/* 确定性打乱：用题目文本做种子，同一题每次选项顺序固定 */
+function seededShuffle(arr, seedText) {
+  let seed = 0;
+  for (let i = 0; i < seedText.length; i++) {
+    seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
+  }
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* 对题库做一次打乱，答案索引跟着走 */
+(function shuffleAllQuestions() {
+  for (let k = 0; k < QUESTIONS.length; k++) {
+    const q = QUESTIONS[k];
+    const idx = seededShuffle([0, 1, 2, 3], q.q);
+    const newOpts = idx.map(i => q.o[i]);
+    const newA = idx.indexOf(q.a);
+    q.o = newOpts;
+    q.a = newA;
+  }
+})();
+function qsOf(modId) { return QUESTIONS.filter(q => q.m === modId); }
+function answeredOf(modId) { return Object.keys(S.answers).filter(k => k.startsWith(modId + ':')).length; }
+
+/* ============ 渲染 ============ */
+const app = document.getElementById('app');
+
+function renderHome() {
+  const total = QUESTIONS.length;
+  const done = Object.keys(S.answers).length;
+  let rows = MODULES.map(m => {
+    const qs = qsOf(m.id);
+    const ans = answeredOf(m.id);
+    const full = qs.length > 0 && ans === qs.length;
+    return `<div class="modrow ${full ? 'done' : ''}">
+      <div><div>${m.name}</div><div class="n">${m.desc}</div></div>
+      <div class="n">${qs.length ? ans + '/' + qs.length : '待补题'}</div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <div class="home">
+      <h1>能力自测</h1>
+      <div class="sub">一块一块做，做完看自己哪强哪弱</div>
+      <div class="stat">
+        <div><b>${done}</b><span>已答</span></div>
+        <div><b>${total}</b><span>题库</span></div>
+      </div>
+      <div class="modlist">${rows}</div>
+      <button class="btn-main" style="width:100%" onclick="startNext()">开始 / 继续</button>
+      ${done > 0 ? `<div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn-ghost" style="flex:1" onclick="exportProgress()">备份进度</button>
+        <button class="btn-ghost" style="flex:1" onclick="importProgressPick()">恢复进度</button>
+      </div>` : ''}
+      ${done > 0 ? '<button class="btn-ghost" style="width:100%;margin-top:10px" onclick="resetAll()">清空进度</button>' : ''}
+      <input type="file" id="impfile" accept=".json,application/json" style="display:none" onchange="importProgress(event)">
+      <div class="sub" style="margin-top:14px;font-size:12px;opacity:.7">进度存在服务器上，用同一个链接打开就能接上（进度码 ${REMOTE_U}）。分享给别人时，请发不带 ?u= 的原始链接——对方进去会是自己的新进度，不会看到你的。</div>
+    </div>`;
+}
+
+/* 进度备份：导出为 JSON 文件 / 从文件恢复 */
+function exportProgress() {
+  const blob = new Blob([JSON.stringify(S)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'apti-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importProgressPick() {
+  const el = document.getElementById('impfile');
+  if (el) el.click();
+}
+function importProgress(ev) {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (!d || typeof d !== 'object' || typeof d.answers !== 'object') throw new Error('bad');
+      S = { answers: d.answers || {}, idx: d.idx || {}, done: d.done || {} };
+      saveState();
+      renderHome();
+    } catch (e) {
+      console.log('导入失败', e);
+    }
+    ev.target.value = '';
+  };
+  r.readAsText(f);
+}
+
+let cur = null; // { modId, list, i, picked }
+
+function startNext() {
+  // 找第一个没做完的模块
+  for (const m of MODULES) {
+    const qs = qsOf(m.id);
+    if (!qs.length) continue;
+    if (answeredOf(m.id) < qs.length) return openModule(m.id);
+  }
+  openResult();
+}
+
+function openModule(modId) {
+  const list = qsOf(modId);
+  const c = document.getElementById('app');
+  // 找该模块第一个未答题
+  let i = 0;
+  for (let k = 0; k < list.length; k++) {
+    if (S.answers[modId + ':' + k] === undefined) { i = k; break; }
+    if (k === list.length - 1) i = k;
+  }
+  cur = { modId, list, i, picked: null };
+  renderQ();
+}
+
+function renderQ() {
+  const { modId, list, i } = cur;
+  const q = list[i];
+  const mod = MODULES.find(m => m.id === modId);
+  const prev = S.answers[modId + ':' + i];
+  const answered = prev !== undefined;
+  const picked = answered ? prev : cur.picked;
+
+  const opts = q.o.map((t, idx) => {
+    let cls = 'opt';
+    if (answered) {
+      cls += ' locked';
+      if (idx === q.a) cls += ' right';
+      else if (idx === picked) cls += ' wrong';
+    } else if (idx === picked) cls += ' sel';
+    return `<div class="${cls}" onclick="pick(${idx})">
+      <div class="k">${'ABCD'[idx]}</div><div class="t">${t}</div>
+    </div>`;
+  }).join('');
+
+  const answeredCount = list.filter((_, k) => S.answers[modId + ':' + k] !== undefined).length;
+  const pct = Math.round(answeredCount / list.length * 100);
+
+  document.getElementById('app').innerHTML = `
+    <div class="bar">
+      <div class="row"><span>${mod.name}</span><span>${i + 1} / ${list.length}</span></div>
+      <div class="prog"><i style="width:${pct}%"></i></div>
+    </div>
+    <div class="main">
+      <div class="mod">难度 ${'●'.repeat(q.d)}${'○'.repeat(3 - q.d)}</div>
+      <div class="q">${q.q}</div>
+      <div class="opts">${opts}</div>
+      <div class="explain ${answered ? 'show' : ''}" id="exp">
+        <div class="h ${picked === q.a ? 'ok' : 'no'}">${picked === q.a ? '✓ 答对了' : '✗ 答错了，正确答案是 ' + 'ABCD'[q.a]}</div>
+        <p>${q.e}</p>
+      </div>
+    </div>
+    <div class="foot"><div class="inner">
+      <button class="btn-ghost" onclick="prevQ()">上一题</button>
+      <button class="btn-main" id="next" onclick="nextQ()" ${answered ? '' : 'disabled'}>${i === list.length - 1 ? '完成本模块' : '下一题'}</button>
+    </div></div>`;
+}
+
+function pick(idx) {
+  const { modId, list, i } = cur;
+  if (S.answers[modId + ':' + i] !== undefined) return; // 已答，锁定
+  cur.picked = idx;
+  S.answers[modId + ':' + i] = idx;
+  saveState();
+  renderQ();
+}
+
+function nextQ() {
+  const { modId, list, i } = cur;
+  if (i < list.length - 1) { cur.i = i + 1; cur.picked = null; renderQ(); }
+  else {
+    const done = answeredOf(modId);
+    if (done >= list.length) openResult();
+    else { cur.i = list.findIndex((_, k) => S.answers[modId + ':' + k] === undefined); cur.picked = null; renderQ(); }
+  }
+}
+
+function prevQ() {
+  if (cur.i > 0) { cur.i--; cur.picked = null; renderQ(); }
+  else renderHome();
+}
+
+function openResult() {
+  const rows = MODULES.map(m => {
+    const qs = qsOf(m.id);
+    if (!qs.length) return null;
+    let right = 0;
+    qs.forEach((q, k) => { if (S.answers[m.id + ':' + k] === q.a) right++; });
+    return { name: m.name, right, total: qs.length, pct: Math.round(right / qs.length * 100) };
+  }).filter(Boolean);
+
+  const bars = rows.map(r => `
+    <div class="rdl">
+      <div class="name"><span>${r.name}</span><span>${r.right}/${r.total}　${r.pct}%</span></div>
+      <div class="track"><i style="width:${r.pct}%"></i></div>
+    </div>`).join('');
+
+  const totalPct = rows.length ? Math.round(rows.reduce((a, r) => a + r.pct, 0) / rows.length) : 0;
+
+  document.getElementById('app').innerHTML = `
+    <div class="bar"><div class="row"><span>结果</span><span>${rows.length} 个模块</span></div></div>
+    <div class="result">
+      <h2>你的能力分布</h2>
+      ${bars}
+      <div class="hint">这是"知道"层面的测试，不代表"会做"。分数低说明这块知识有空白，不代表你干不了活。</div>
+      <button class="btn-main" style="width:100%;margin-top:24px" onclick="renderHome()">回首页</button>
+    </div>`;
+}
+
+function resetAll() {
+  if (!confirm('清空所有答题进度？')) return;
+  S = { answers: {}, idx: {}, done: {} };
+  saveState();
+  renderHome();
+}
+
+renderHome();
+</script>
+</body>
+</html>
