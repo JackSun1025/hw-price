@@ -1,0 +1,21 @@
+const fs = require('fs');
+const file = process.argv[2];
+const src = fs.readFileSync(file, 'utf8');
+const name = src.match(/const\s+(\w+)\s*=/)[1];
+const Q = new Function(src + '\nreturn ' + name + ';')();
+const MODULES = new Set(['terms','resources','system','network','security','hardware','office','ai','ecom']);
+let bad = [];
+Q.forEach((q, i) => {
+  if (!Array.isArray(q.o) || q.o.length !== 4) bad.push(`#${i+1} 选项数不是4`);
+  if (q.a !== 0) bad.push(`#${i+1} a 不是 0（打乱前应统一为 0）`);
+  if (new Set(q.o).size !== 4) bad.push(`#${i+1} 重复选项`);
+  const lens = q.o.map(s => s.length);
+  const ratio = Math.max(...lens) / Math.min(...lens);
+  if (ratio > 2) bad.push(`#${i+1} 长度比 ${ratio.toFixed(2)} [${lens.join(',')}] ${q.q}`);
+  if (Math.min(...lens) < 16) bad.push(`#${i+1} 过短选项 ${Math.min(...lens)} 字 ${q.q}`);
+  if (!q.e) bad.push(`#${i+1} 缺讲解`);
+  if (!MODULES.has(q.m)) bad.push(`#${i+1} 模块 id 非法: ${q.m}`);
+});
+const all = Q.flatMap(q => q.o.map(s => s.length));
+console.log(file + ' | 题数 ' + Q.length + ' | 问题 ' + bad.length + ' | 选项字数 ' + Math.min(...all) + '-' + Math.max(...all) + ' 平均 ' + (all.reduce((a,b)=>a+b,0)/all.length).toFixed(1));
+bad.forEach(x => console.log('  -', x));
