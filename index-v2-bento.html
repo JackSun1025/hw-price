@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的工作台</title>
+<style>
+:root{
+  --bg:#f2f2f4;
+  --panel:#ffffff;
+  --line:rgba(0,0,0,.07);
+  --text:#111114;
+  --muted:#8b8b93;
+  --accent:#3b5bfd;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.10);
+  --radius:22px;
+}
+[data-theme="dark"]{
+  --bg:#08090c;
+  --panel:#111318;
+  --line:rgba(255,255,255,.08);
+  --text:#f2f2f4;
+  --muted:#7c7f88;
+  --accent:#7c8cff;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.5),0 16px 44px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease;
+}
+/* 背景光斑 */
+body::before{
+  content:"";position:fixed;inset:-20% -10% auto -10%;height:70vh;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(40% 55% at 18% 8%,rgba(59,91,253,.16),transparent 70%),
+    radial-gradient(35% 50% at 82% 0%,rgba(255,120,80,.13),transparent 72%),
+    radial-gradient(45% 55% at 55% 100%,rgba(120,80,255,.10),transparent 75%);
+  filter:blur(10px);
+}
+[data-theme="dark"] body::before{opacity:.75}
+
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 22px 64px}
+
+/* 顶栏 */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.head .t1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.head h1{margin:0;font-size:clamp(26px,4vw,38px);font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.head .sub{margin-top:8px;color:var(--muted);font-size:13.5px}
+.tools{display:flex;gap:8px;flex:0 0 auto}
+.btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--text);
+  padding:9px 14px;border-radius:12px;font-size:13px;cursor:pointer;
+  box-shadow:var(--shadow);transition:.2s;font-family:inherit;
+}
+.btn:hover{transform:translateY(-1px)}
+
+/* 便当盒 */
+.grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
+  grid-auto-rows:minmax(168px,auto);
+}
+.card{
+  position:relative;grid-column:span 4;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;cursor:pointer;overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-decoration:none;color:inherit;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:rgba(120,130,255,.35)}
+.card:active{transform:translateY(-1px)}
+.card .glow{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  filter:blur(46px);opacity:.55;top:-90px;right:-70px;pointer-events:none;
+  transition:opacity .25s;
+}
+.card:hover .glow{opacity:.85}
+
+.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.chip{
+  font-size:11.5px;letter-spacing:.06em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap;
+}
+.card h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.card p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.card .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative}
+.arrow{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  transition:.22s;color:var(--muted);font-size:15px;
+}
+.card:hover .arrow{background:var(--text);color:var(--bg);border-color:transparent;transform:rotate(-45deg)}
+
+/* 尺寸 */
+.c-wide{grid-column:span 8;grid-row:span 2;min-height:320px}
+.c-tall{grid-column:span 4;grid-row:span 2;min-height:320px}
+.c-6{grid-column:span 6}
+.c-3{grid-column:span 3}
+.c-4{grid-column:span 4}
+
+/* 装饰 */
+.art{position:absolute;inset:auto 18px 74px 18px;pointer-events:none}
+.bars{display:flex;align-items:flex-end;gap:6px;height:76px}
+.bars i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,rgba(59,91,253,.75),rgba(59,91,253,.16))}
+[data-theme="dark"] .bars i{background:linear-gradient(180deg,rgba(140,160,255,.85),rgba(140,160,255,.12))}
+.ring{width:104px;height:104px;border-radius:50%;position:absolute;right:18px;bottom:70px;
+  background:conic-gradient(var(--accent) 0turn,var(--accent) 0.24turn,rgba(128,128,128,.16) 0.24turn);
+  -webkit-mask:radial-gradient(circle,transparent 56%,#000 57%);
+  mask:radial-gradient(circle,transparent 56%,#000 57%);
+  pointer-events:none;
+}
+.dots{position:absolute;right:22px;top:50%;transform:translateY(-40%);display:grid;grid-template-columns:repeat(6,10px);gap:7px;pointer-events:none}
+.dots i{width:10px;height:10px;border-radius:3px;background:rgba(128,128,128,.18)}
+.dots i:nth-child(3n){background:rgba(59,91,253,.55)}
+.wave{position:absolute;left:0;right:0;bottom:52px;height:58px;pointer-events:none;opacity:.8}
+
+/* 全屏查看 */
+.viewer{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.viewer .vbar{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;
+  background:var(--panel);border-bottom:1px solid var(--line);flex:0 0 auto;
+}
+.viewer .vbar .title{font-size:14px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer iframe{flex:1;border:none;width:100%;background:var(--bg)}
+
+@media (max-width:900px){
+  .c-wide,.c-tall{grid-column:span 12;grid-row:span 1;min-height:200px}
+  .c-6,.c-4,.c-3{grid-column:span 6}
+}
+@media (max-width:620px){
+  .wrap{padding:20px 16px 48px}
+  .grid{grid-template-columns:repeat(6,1fr);gap:12px}
+  .c-wide,.c-tall,.c-6,.c-4,.c-3{grid-column:span 6}
+  .card{padding:18px;border-radius:18px}
+  .ring{width:76px;height:76px;right:16px;bottom:56px}
+  .dots{grid-template-columns:repeat(5,8px);gap:6px;right:16px}
+  .dots i{width:8px;height:8px}
+  .head{align-items:flex-start;flex-direction:column}
+  .head .tools{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <div class="t1">Workspace</div>
+      <h1>我的工作台</h1>
+      <div class="sub">硬件、自测、工具，一个地方进</div>
+    </div>
+    <div class="tools">
+      <button class="btn" id="themeBtn">🌙 深色</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<div class="viewer" id="viewer">
+  <div class="vbar">
+    <button class="btn" id="backBtn">← 返回</button>
+    <div class="title" id="viewerTitle"></div>
+  </div>
+  <iframe id="viewerFrame" src="about:blank"></iframe>
+</div>
+
+<script>
+const APPS = [
+  { key:'hw',   name:'硬件行情', desc:'显卡 CPU 主板 内存 固态 电源 机箱，7 类实时报价与价格趋势', tag:'数据', src:'apps/hw/index.html',  cls:'c-wide',  art:'bars',  glow:'rgba(59,91,253,.55)' },
+  { key:'quiz', name:'能力自测', desc:'1000 道题，一题一屏，选完即讲解', tag:'练习', src:'apps/quiz/index.html', cls:'c-tall', art:'ring',  glow:'rgba(80,200,150,.45)' },
+  { key:'ui',   name:'UI 组件', desc:'六种交互组件的动手演示', tag:'动手', src:'apps/ui/demo.html', cls:'c-6', art:'', glow:'rgba(255,140,80,.42)' },
+  { key:'uikb', name:'UI 知识库', desc:'五十多个组件按用途分类，讲清什么时候用', tag:'查阅', src:'apps/ui/index.html', cls:'c-6', art:'dots', glow:'rgba(140,90,255,.42)' },
+  { key:'goose',name:'肥鹅合成', desc:'摸鱼用', tag:'玩', src:'apps/goose/index.html', cls:'c-6', art:'', glow:'rgba(255,200,60,.40)' },
+  { key:'dsp',  name:'戴森球', desc:'量产量化计算器', tag:'工具', src:'apps/dsp/index.html', cls:'c-6', art:'', glow:'rgba(60,200,220,.40)' },
+];
+
+const grid = document.getElementById('grid');
+const viewer = document.getElementById('viewer');
+const frame = document.getElementById('viewerFrame');
+const vtitle = document.getElementById('viewerTitle');
+
+function makeArt(kind){
+  if(kind === 'bars'){
+    const hs = [34,52,41,68,58,74,49,63,38,56];
+    return '<div class="art"><div class="bars">' + hs.map(h=>`<i style="height:${h}%"></i>`).join('') + '</div></div>';
+  }
+  if(kind === 'ring') return '<div class="ring"></div>';
+  if(kind === 'dots') return '<div class="dots">' + Array.from({length:18}).map(()=>'<i></i>').join('') + '</div>';
+  return '';
+}
+
+function render(){
+  grid.innerHTML = APPS.map(a => `
+    <div class="card ${a.cls}" data-key="${a.key}" tabindex="0" role="button">
+      <div class="glow" style="background:${a.glow}"></div>
+      <div class="top">
+        <h2>${a.name}</h2>
+        <span class="chip">${a.tag}</span>
+      </div>
+      ${makeArt(a.art)}
+      <div class="foot">
+        <p>${a.desc}</p>
+        <div class="arrow">↗</div>
+      </div>
+    </div>`).join('');
+
+  grid.querySelectorAll('.card').forEach(el => {
+    el.addEventListener('click', () => openApp(el.dataset.key));
+    el.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openApp(el.dataset.key); }
+    });
+  });
+}
+
+function openApp(key){
+  const app = APPS.find(a => a.key === key);
+  if(!app) return;
+  vtitle.textContent = app.name;
+  frame.src = app.src;
+  viewer.classList.add('on');
+  history.pushState({app:key}, '', '#' + key);
+}
+
+function closeApp(){
+  viewer.classList.remove('on');
+  frame.src = 'about:blank';
+  history.pushState({}, '', location.pathname);
+}
+
+document.getElementById('backBtn').onclick = closeApp;
+window.addEventListener('popstate', e => {
+  if(viewer.classList.contains('on')){ closeApp(); }
+});
+window.addEventListener('keydown', e => { if(e.key === 'Escape') closeApp(); });
+
+// 主题
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  localStorage.setItem('portal-theme', t);
+}
+applyTheme(localStorage.getItem('portal-theme') || 'light');
+document.getElementById('themeBtn').onclick = () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+};
+
+render();
+
+// 深链接：直接打开某个 app
+if(location.hash.length > 1){
+  const k = location.hash.slice(1);
+  if(APPS.some(a => a.key === k)) openApp(k);
+}
+</script>
+</body>
+</html>
