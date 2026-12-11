@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>我的工作台</title>
+<style>
+  * { box-sizing: border-box; }
+  :root {
+    --bg: #f6f7f9; --card: #fff; --line: #ececf0; --text: #1a1a1a; --muted: #8a8f98;
+    --accent: #5b6bff; --accent-soft: #eef0ff;
+  }
+  [data-theme="dark"] {
+    --bg: #0f1115; --card: #171a21; --line: #262a33; --text: #e6e8eb; --muted: #7d8492;
+    --accent: #7c8aff; --accent-soft: #232a44;
+  }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 6px; padding: 0 20px; background: var(--card); border-bottom: 1px solid var(--line); flex-shrink: 0; }
+  .logo { font-weight: 700; font-size: 15px; margin-right: 16px; }
+  .nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; }
+  .nav a { padding: 7px 14px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; transition: all .15s; }
+  .nav a:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .theme-btn { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text); cursor: pointer; font-size: 12px; }
+  .frame { flex: 1; border: none; width: 100%; background: var(--bg); }
+  .loading { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo">我的工作台</div>
+  <div class="nav" id="nav"></div>
+  <button class="theme-btn" id="themeBtn">🌙 深色</button>
+</div>
+<iframe class="frame" id="frame" src="about:blank"></iframe>
+
+<script>
+const APPS = [
+  { key: 'hw',     name: '硬件行情',   src: 'apps/hw/index.html' },
+  { key: 'quiz',   name: '能力自测',   src: 'apps/quiz/index.html' },
+  { key: 'ui',     name: 'UI 组件',    src: 'apps/ui/demo.html' },
+  { key: 'uikb',   name: 'UI 知识库',  src: 'apps/ui/index.html' },
+  { key: 'goose',  name: '肥鹅合成',   src: 'apps/goose/index.html' },
+  { key: 'dsp',    name: '戴森球',     src: 'apps/dsp/index.html' },
+];
+
+const frame = document.getElementById('frame');
+const nav = document.getElementById('nav');
+
+function renderNav() {
+  const cur = location.hash.replace('#/', '') || 'hw';
+  nav.innerHTML = APPS.map(a =>
+    `<a href="#/${a.key}" class="${a.key === cur ? 'on' : ''}">${a.name}</a>`
+  ).join('');
+  const app = APPS.find(a => a.key === cur) || APPS[0];
+  // 只是切 src，不新建窗口
+  if (frame.dataset.current !== app.src) {
+    frame.dataset.current = app.src;
+    frame.src = app.src;
+  }
+}
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  localStorage.setItem('portal-theme', t);
+}
+const saved = localStorage.getItem('portal-theme') || 'light';
+applyTheme(saved);
+document.getElementById('themeBtn').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+};
+
+window.addEventListener('hashchange', renderNav);
+renderNav();
+</script>
+</body>
+</html>
