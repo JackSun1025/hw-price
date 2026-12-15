@@ -67,8 +67,11 @@
   .close { float: right; cursor: pointer; color: var(--muted); font-size: 22px; line-height: 1; }
   .close:hover { color: var(--text); }
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/endfield.css">
+<link rel="stylesheet" href="../../assets/ef-app.css">
 </head>
-<body>
+<body class="ef app-hw">
 <div class="top">
   <h1>硬件行情</h1>
   <span class="meta" id="meta"></span>
@@ -267,12 +270,12 @@ function drawDist(list) {
     Object.keys(map).map(Number).sort((a, b) => a - b).forEach(k => bins.push([(k/1000).toFixed(1)+'k', map[k]]));
   }
   distChart.setOption({
-    title: { text: '价格分布', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8f98', fontWeight: 500} },
+    title: { text: '价格分布', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8a8a', fontWeight: 500} },
     tooltip: { trigger: 'axis' },
     grid: { left: 40, right: 10, top: 34, bottom: 24 },
-    xAxis: { type: 'category', data: bins.map(b => b[0]), axisLabel: {fontSize: 10, color: '#8a8f98'}, axisLine: {lineStyle:{color:'#ececf0'}} },
-    yAxis: { type: 'value', axisLabel: {fontSize: 10, color: '#8a8f98'}, splitLine: {lineStyle:{color:'#f3f4f6'}} },
-    series: [{ type: 'bar', data: bins.map(b => b[1]), itemStyle: {color: '#5b6bff', borderRadius: [3,3,0,0]}, barWidth: '62%' }]
+    xAxis: { type: 'category', data: bins.map(b => b[0]), axisLabel: {fontSize: 10, color: '#8a8a8a'}, axisLine: {lineStyle:{color:'#d9d9d6'}} },
+    yAxis: { type: 'value', axisLabel: {fontSize: 10, color: '#8a8a8a'}, splitLine: {lineStyle:{color:'#ececea'}} },
+    series: [{ type: 'bar', data: bins.map(b => b[1]), itemStyle: {color: '#7a7a7a'}, barWidth: '62%' }]
   }, true);
 }
 
@@ -286,22 +289,22 @@ function drawHistory() {
   const dates = [...new Set(top.flatMap(t => Object.keys(t.series)))].sort();
   if (!dates.length || dates.length < 2) {
     histChart.setOption({
-      title: { text: '价格趋势（数据积累中）', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8f98', fontWeight: 500} },
-      graphic: { type: 'text', left: 'center', top: 'middle', style: {text: '明天开始出曲线', fill: '#c5c8ce', fontSize: 13} }
+      title: { text: '价格趋势（数据积累中）', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8a8a', fontWeight: 500} },
+      graphic: { type: 'text', left: 'center', top: 'middle', style: {text: '明天开始出曲线', fill: '#a0a0a0', fontSize: 13} }
     }, true);
     return;
   }
   histChart.setOption({
-    title: { text: '价格趋势', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8f98', fontWeight: 500} },
+    title: { text: '价格趋势', left: 0, top: 0, textStyle: {fontSize: 12, color: '#8a8a8a', fontWeight: 500} },
     tooltip: { trigger: 'axis' },
-    legend: { top: 0, right: 0, textStyle: {fontSize: 10, color: '#8a8f98'} },
+    legend: { top: 0, right: 0, textStyle: {fontSize: 10, color: '#8a8a8a'} },
     grid: { left: 44, right: 10, top: 34, bottom: 24 },
-    xAxis: { type: 'category', data: dates, axisLabel: {fontSize: 10, color: '#8a8f98'}, axisLine: {lineStyle:{color:'#ececf0'}} },
-    yAxis: { type: 'value', scale: true, axisLabel: {fontSize: 10, color: '#8a8f98'}, splitLine: {lineStyle:{color:'#f3f4f6'}} },
+    xAxis: { type: 'category', data: dates, axisLabel: {fontSize: 10, color: '#8a8a8a'}, axisLine: {lineStyle:{color:'#d9d9d6'}} },
+    yAxis: { type: 'value', scale: true, axisLabel: {fontSize: 10, color: '#8a8a8a'}, splitLine: {lineStyle:{color:'#ececea'}} },
     series: top.map((t, i) => ({
       name: t.name.slice(0, 20), type: 'line', smooth: true, symbolSize: 5,
       data: dates.map(d => t.series[d] ?? null),
-      lineStyle: {width: 2}, itemStyle: {color: ['#5b6bff','#e5534b','#2da44e','#f59e0b','#8b5cf6'][i]}
+      lineStyle: {width: 2}, itemStyle: {color: ['#161616','#5c5c5c','#8a8a8a','#a6a6a6','#c0c0c0'][i]}
     }))
   }, true);
 }
@@ -316,7 +319,7 @@ function showChart(name) {
     if (m.cat === cat && (m.name === name || name.includes(m.key))) { series = m.series; break; }
   }
   if (!series || Object.keys(series).length < 2) {
-    modalChart.setOption({ title: { text: '价格历史从明天开始积累', left: 'center', top: 'middle', textStyle: {color: '#c5c8ce', fontSize: 13, fontWeight: 400} } }, true);
+    modalChart.setOption({ title: { text: '价格历史从明天开始积累', left: 'center', top: 'middle', textStyle: {color: '#a0a0a0', fontSize: 13, fontWeight: 400} } }, true);
     return;
   }
   const dates = Object.keys(series).sort();
@@ -324,7 +327,7 @@ function showChart(name) {
     tooltip: {},
     grid: { left: 60, right: 20, top: 20, bottom: 40 },
     xAxis: { type: 'category', data: dates },
-    yAxis: { type: 'value', scale: true, splitLine: {lineStyle:{color:'#f3f4f6'}} },
+    yAxis: { type: 'value', scale: true, splitLine: {lineStyle:{color:'#ececea'}} },
     series: [{ type: 'line', data: dates.map(d => series[d]), smooth: true, lineStyle: {color:'#5b6bff', width: 2}, areaStyle: {color:'rgba(91,107,255,.08)'} }]
   }, true);
 }
@@ -335,11 +338,11 @@ DATA._date = "2026-12-15";
 function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ 浅色' : '🌙 深色';
-  localStorage.setItem('hw-theme', t);
+  localStorage.setItem('theme', t);
   // 图表重绘
   setTimeout(() => { [distChart, histChart, modalChart].forEach(c => c && c.resize()); }, 50);
 }
-const savedTheme = localStorage.getItem('hw-theme') || 'light';
+const savedTheme = localStorage.getItem('theme') || 'light';
 applyTheme(savedTheme);
 document.getElementById('themeBtn').onclick = () => {
   const cur = document.documentElement.getAttribute('data-theme') || 'light';
