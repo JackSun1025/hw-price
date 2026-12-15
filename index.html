@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   变体卡：标准 standard（yellow / neutral / standard / contours / standard / full）
-  主视觉：六个入口连向中心的线稿
+  主视觉：自动化走线图案（留白，无文字）
   页面类型：首屏展示 + 入口索引（阅读式列表）
 -->
 <html lang="zh-CN" data-ef-variant="standard">
@@ -64,7 +64,10 @@
   .viewer { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: var(--ef-paper); }
   .viewer.on { display: flex; }
   .viewer .ef-cmdbar { flex: 0 0 auto; align-items: center; justify-content: space-between; }
+  .viewer-body { position: relative; flex: 1; display: flex; min-height: 0; }
   .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  .viewer-state { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: var(--ef-paper); }
+  .viewer.loading .viewer-state { display: flex; }
 
   @media (max-width: 899px) {
     .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
@@ -99,34 +102,40 @@
 
   <figure class="ef-frame">
     <div class="window">
-      <svg viewBox="0 0 400 420" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="工作台示意图：六个入口通过连线汇到中心">
+      <svg viewBox="0 0 400 420" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="自动化走线图案">
         <g stroke-linecap="square">
-          <line x1="200" y1="210" x2="200" y2="78" />
-          <line x1="200" y1="210" x2="314" y2="144" />
-          <line x1="200" y1="210" x2="314" y2="276" />
-          <line x1="200" y1="210" x2="200" y2="342" />
-          <line x1="200" y1="210" x2="86" y2="276" />
-          <line x1="200" y1="210" x2="86" y2="144" />
+          <path d="M0 84 H130 L154 108 H400" />
+          <path d="M0 132 H206 L228 154 H400" />
+          <path d="M0 180 H86 L110 204 H248 L272 228 H400" />
+          <path d="M0 312 H160 L184 336 H400" />
+          <path d="M0 360 H240 L264 384 H400" />
+          <path d="M64 0 V54 L88 78 V132" />
+          <path d="M332 0 V56 L308 80 V180" />
+          <path d="M400 264 H326 L302 288 H124 V360" />
+          <path d="M180 204 V180" />
         </g>
-        <circle cx="200" cy="210" r="62" fill="var(--ef-panel)" />
-        <text x="200" y="215" text-anchor="middle" font-family="Saira, sans-serif" font-stretch="125%" font-size="13" letter-spacing="1.4" fill="currentColor" stroke="none">WORKBENCH</text>
-        <g fill="var(--ef-panel)" stroke="currentColor">
-          <path d="M178 56 H222 V92 L214 100 H178 Z" />
-          <path d="M292 122 H336 V158 L328 166 H292 Z" />
-          <path d="M292 254 H336 V290 L328 298 H292 Z" />
-          <path d="M178 320 H222 V356 L214 364 H178 Z" />
-          <path d="M64 254 H108 V290 L100 298 H64 Z" />
-          <path d="M64 122 H108 V158 L100 166 H64 Z" />
+        <g fill="currentColor" stroke="none">
+          <rect x="126" y="80" width="8" height="8" />
+          <rect x="202" y="128" width="8" height="8" />
+          <rect x="82" y="176" width="8" height="8" />
+          <rect x="156" y="308" width="8" height="8" />
+          <rect x="236" y="356" width="8" height="8" />
+          <rect x="60" y="0" width="8" height="8" />
+          <rect x="328" y="0" width="8" height="8" />
+          <rect x="120" y="356" width="8" height="8" />
         </g>
-        <g font-family="Saira, sans-serif" font-stretch="125%" font-size="10" letter-spacing="0.6" fill="currentColor" stroke="none" text-anchor="middle">
-          <text x="200" y="84">HW</text>
-          <text x="314" y="148">QUIZ</text>
-          <text x="314" y="280">UI</text>
-          <text x="200" y="346">WIKI</text>
-          <text x="86" y="280">GOOSE</text>
-          <text x="86" y="148">DSP</text>
+        <g>
+          <circle cx="130" cy="132" r="3.5" />
+          <circle cx="206" cy="180" r="3.5" />
+          <circle cx="332" cy="180" r="3.5" />
+          <circle cx="160" cy="312" r="3.5" />
+          <circle cx="264" cy="360" r="3.5" />
         </g>
-        <text x="24" y="404" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="2" fill="currentColor" stroke="none">WORKBENCH / 06</text>
+        <g stroke-dasharray="3 5">
+          <path d="M0 240 H48" />
+          <path d="M352 312 H400" />
+          <path d="M200 420 V392" />
+        </g>
       </svg>
     </div>
   </figure>
@@ -201,7 +210,13 @@
     <a class="brand" id="backBtn" href="#"><span class="seal" aria-hidden="true">←</span><span id="viewerTitle"></span></a>
     <div class="util"><button class="ef-btn small" type="button" data-theme-toggle>深浅</button></div>
   </header>
-  <iframe id="viewerFrame" title="应用内容"></iframe>
+  <div class="viewer-body">
+    <iframe id="viewerFrame" title="应用内容"></iframe>
+    <div class="viewer-state" id="viewerState" role="status" aria-live="polite">
+      <p class="ef-field" id="viewerStateText">载入中</p>
+      <button class="ef-btn small" id="viewerRetry" type="button" hidden>重新加载</button>
+    </div>
+  </div>
 </div>
 
 <script type="module">
@@ -227,28 +242,79 @@
   const viewer = document.getElementById('viewer');
   const frame = document.getElementById('viewerFrame');
   const vtitle = document.getElementById('viewerTitle');
+  const vstateText = document.getElementById('viewerStateText');
+  const vretry = document.getElementById('viewerRetry');
+  let loadTimer = 0;
+  let curKey = '';
+
+  function startLoading(app, key) {
+    viewer.classList.add('loading');
+    vstateText.textContent = '载入中';
+    vretry.hidden = true;
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(() => {
+      if (viewer.classList.contains('loading')) {
+        vstateText.textContent = '还没加载出来';
+        vretry.hidden = false;
+      }
+    }, 12000);
+  }
+
+  frame.addEventListener('load', () => {
+    if (!curKey || !viewer.classList.contains('on')) return;
+    if (frame.src === 'about:blank') return;
+    clearTimeout(loadTimer);
+    viewer.classList.remove('loading');
+  });
 
   function showApp(key) {
     const app = APPS[key];
     if (!app) { hideApp(); return; }
-    if (frame.dataset.key !== key) {
-      frame.src = app.src;
+    viewer.classList.add('on');
+    vtitle.textContent = app.name;
+    if (curKey !== key) {
+      curKey = key;
       frame.dataset.key = key;
       frame.title = app.name;
+      startLoading(app, key);
+      frame.src = app.src;
+    } else {
+      viewer.classList.remove('loading');
     }
-    vtitle.textContent = app.name;
-    viewer.classList.add('on');
   }
   function hideApp() {
     viewer.classList.remove('on');
-    frame.src = 'about:blank';
+    viewer.classList.remove('loading');
+    clearTimeout(loadTimer);
+    curKey = '';
     frame.dataset.key = '';
+    frame.src = 'about:blank';
   }
   function sync() {
     let key = '';
     try { key = decodeURIComponent(location.hash.slice(1)); } catch { key = location.hash.slice(1); }
     if (APPS[key]) showApp(key); else hideApp();
   }
+
+  // 点入口：直接接管，不靠 hashchange（hash 没变时也能开）
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const key = a.getAttribute('href').slice(1);
+    if (!APPS[key]) return;
+    e.preventDefault();
+    if (location.hash === '#' + key) showApp(key);
+    else location.hash = key;
+  });
+
+  vretry.addEventListener('click', () => {
+    if (!curKey) return;
+    const app = APPS[curKey];
+    startLoading(app, curKey);
+    frame.src = 'about:blank';
+    setTimeout(() => { frame.src = app.src; }, 50);
+  });
+
   window.addEventListener('hashchange', sync);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && viewer.classList.contains('on')) { location.hash = ''; }
