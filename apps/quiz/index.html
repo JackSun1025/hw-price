@@ -90,8 +90,11 @@
   .rdl .track i { display: block; height: 100%; background: #5b7a6b; border-radius: 4px; }
   .hint { font-size: 13px; color: #8a8378; margin-top: 6px; }
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/endfield.css">
+<link rel="stylesheet" href="../../assets/ef-app.css">
 </head>
-<body>
+<body class="ef app-quiz">
 <script src="questions-all.js?v=20261126"></script>
 <script>
 /* 题库加载兜底：万一单文件没加载出来，给出明确提示和重试入口 */
