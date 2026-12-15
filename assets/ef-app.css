@@ -1,0 +1,169 @@
+/* =========================================================
+   终末地皮肤：给 portal 的 6 个模块统一用
+   依赖 assets/endfield.css 的 token（--ef-*）
+   ========================================================= */
+@font-face {
+  font-family: 'Saira Variable';
+  src: url('../fonts/Saira.ttf') format('truetype');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+:root {
+  --ef-font-ui: 'Saira Variable', 'Saira', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --ef-font-text: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+}
+
+/* 直角、无投影 */
+body.ef *, body.ef *::before, body.ef *::after { border-radius: 0 !important; }
+body.ef * { box-shadow: none !important; }
+
+/* ---------- 能力自测 ---------- */
+body.app-quiz { background: var(--ef-paper); color: var(--ef-ink); }
+body.app-quiz .bar { background: var(--ef-paper); border-bottom: 1px solid var(--ef-rule); backdrop-filter: none; }
+body.app-quiz .bar .row { color: var(--ef-ink-2); font-family: var(--ef-font-ui); }
+body.app-quiz .bar .prog { background: var(--ef-chip); }
+body.app-quiz .bar .prog i { background: var(--ef-ink); }
+body.app-quiz .mod { color: var(--ef-ink-2); font-family: var(--ef-font-ui); letter-spacing: .14em; text-transform: uppercase; }
+body.app-quiz .q { font-family: var(--ef-font-text); font-weight: 700; }
+body.app-quiz .opt { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-quiz .opt:hover { border-color: var(--ef-ink); }
+body.app-quiz .opt .k { background: var(--ef-chip); color: var(--ef-ink-2); font-family: var(--ef-font-ui); }
+body.app-quiz .opt.sel { border-color: var(--ef-ink); background: var(--ef-chip); }
+body.app-quiz .opt.sel .k { background: var(--ef-signal); color: var(--ef-on-signal); }
+body.app-quiz .opt.right { border-color: var(--ef-ink); background: var(--ef-chip); }
+body.app-quiz .opt.right .k { background: var(--ef-ink); color: var(--ef-panel); }
+body.app-quiz .opt.wrong { border-color: var(--ef-ink); background: transparent; }
+body.app-quiz .opt.wrong .k { background: transparent; color: var(--ef-ink); border: 1px solid var(--ef-ink); }
+body.app-quiz .explain { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-quiz .explain .h.ok, body.app-quiz .explain .h.no { color: var(--ef-ink); }
+body.app-quiz .explain p { color: var(--ef-ink-2); }
+body.app-quiz .foot { background: var(--ef-paper); border-top: 1px solid var(--ef-rule); backdrop-filter: none; }
+body.app-quiz button { font-family: var(--ef-font-ui); }
+body.app-quiz .btn-ghost { background: var(--ef-chip); color: var(--ef-ink); }
+body.app-quiz .btn-main { background: var(--ef-ink); color: var(--ef-panel); }
+body.app-quiz .btn-main:disabled { background: var(--ef-chip); color: var(--ef-ink-2); }
+body.app-quiz .home .sub, body.app-quiz .stat span, body.app-quiz .modrow .n, body.app-quiz .hint, body.app-quiz .rdl .name { color: var(--ef-ink-2); }
+body.app-quiz .stat b { color: var(--ef-ink); font-family: var(--ef-font-ui); }
+body.app-quiz .modrow { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-quiz .rd { border-bottom: 1px solid var(--ef-rule); }
+body.app-quiz .rdl .track { background: var(--ef-chip); }
+body.app-quiz .rdl .track i { background: var(--ef-ink); }
+body.app-quiz .home h1 { font-weight: 800; }
+
+/* ---------- UI 知识库 ---------- */
+body.app-uikb { background: var(--ef-paper); color: var(--ef-ink); }
+body.app-uikb .head { background: var(--ef-paper); border-bottom: 1px solid var(--ef-rule); }
+body.app-uikb .head h1 { font-weight: 800; }
+body.app-uikb .head p { color: var(--ef-ink-2); }
+body.app-uikb .sec h2 { border-left: 3px solid var(--ef-ink); font-weight: 700; }
+body.app-uikb .item { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-uikb .item .t .en { color: var(--ef-ink-2); font-family: var(--ef-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+body.app-uikb .item .d, body.app-uikb .item .u { color: var(--ef-ink-2); }
+body.app-uikb .item .u b { color: var(--ef-ink); }
+body.app-uikb .tag { background: var(--ef-chip); color: var(--ef-ink); }
+body.app-uikb .demo { background: var(--ef-paper); border: 1px dashed var(--ef-rule); }
+body.app-uikb button { border: 1px solid var(--ef-rule); background: var(--ef-panel); color: var(--ef-ink); font-family: var(--ef-font-ui); }
+body.app-uikb th, body.app-uikb td { border-bottom: 1px solid var(--ef-rule); }
+body.app-uikb th { color: var(--ef-ink-2); font-family: var(--ef-font-ui); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- UI 组件演示 ---------- */
+body.app-ui { background: var(--ef-paper); color: var(--ef-ink); }
+body.app-ui .head { background: var(--ef-paper); border-bottom: 1px solid var(--ef-rule); }
+body.app-ui .head h1 { font-weight: 800; }
+body.app-ui .head p { color: var(--ef-ink-2); }
+body.app-ui .card { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-ui .card .en { color: var(--ef-ink-2); font-family: var(--ef-font-ui); letter-spacing: .1em; text-transform: uppercase; }
+body.app-ui .card .desc { color: var(--ef-ink-2); }
+body.app-ui .card .demo { background: var(--ef-paper); border: 1px dashed var(--ef-rule); }
+body.app-ui button { border: 1px solid var(--ef-rule); background: var(--ef-panel); color: var(--ef-ink); font-family: var(--ef-font-ui); }
+body.app-ui button:hover { background: var(--ef-chip); }
+body.app-ui button.primary { background: var(--ef-ink); border-color: var(--ef-ink); color: var(--ef-panel); }
+body.app-ui .tag { background: var(--ef-chip); color: var(--ef-ink); }
+body.app-ui .mask { background: rgba(0, 0, 0, .45); }
+body.app-ui .modal-box { background: var(--ef-panel); color: var(--ef-ink); border: 1px solid var(--ef-ink); }
+body.app-ui .modal-box p { color: var(--ef-ink-2); }
+body.app-ui .drawer { background: var(--ef-panel); color: var(--ef-ink); border-left: 1px solid var(--ef-ink); }
+body.app-ui .pop { background: var(--ef-panel); border: 1px solid var(--ef-ink); }
+body.app-ui .pop .item:hover { background: var(--ef-chip); }
+body.app-ui .toast { background: var(--ef-ink); color: var(--ef-panel); }
+body.app-ui .sk { background: var(--ef-chip); }
+
+/* ---------- 肥鹅合成 ---------- */
+body.app-goose { background: var(--ef-paper); color: var(--ef-ink); }
+body.app-goose * {
+  --bg: var(--ef-paper); --panel: var(--ef-panel); --ink: var(--ef-ink); --sub: var(--ef-ink-2);
+  --line: var(--ef-rule); --accent: var(--ef-ink); --accent2: var(--ef-ink);
+  --cell: var(--ef-chip); --cell2: var(--ef-chip);
+}
+body.app-goose .boardwrap { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-goose .cell { background: var(--ef-chip); border: 1px solid var(--ef-rule); }
+body.app-goose .cell.over { outline: 2px dashed var(--ef-ink); }
+body.app-goose .pill { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-goose .card { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-goose .card h2 { color: var(--ef-ink-2); letter-spacing: .12em; font-family: var(--ef-font-ui); }
+body.app-goose .card h2::after { background: var(--ef-rule); }
+body.app-goose .order { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-goose .order:hover { background: var(--ef-chip); border-color: var(--ef-ink); }
+body.app-goose .order.ready { background: var(--ef-chip); border-color: var(--ef-ink); }
+body.app-goose .req { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-goose .req .rl { color: var(--ef-ink); }
+body.app-goose .req .rn { color: var(--ef-ink-2); }
+body.app-goose .btn { background: var(--ef-ink); color: var(--ef-panel); }
+body.app-goose .btn.ghost { background: var(--ef-panel); color: var(--ef-ink); border: 1px solid var(--ef-rule); }
+body.app-goose .energybar { background: var(--ef-chip); }
+body.app-goose .energybar i { background: var(--ef-ink); }
+body.app-goose #toast { background: var(--ef-ink); color: var(--ef-panel); }
+body.app-goose .item { background: var(--ef-ink) !important; }
+body.app-goose .item .num { color: var(--ef-panel); text-shadow: none; }
+body.app-goose .item .lv { color: var(--ef-panel); background: transparent; }
+body.app-goose .item .nm { color: var(--ef-panel); }
+
+/* ---------- 戴森球计算器 ---------- */
+html[data-theme='light'] body.app-dsp,
+body.app-dsp {
+  --bg: var(--ef-paper); --panel: var(--ef-panel); --panel-2: var(--ef-paper); --panel-3: var(--ef-chip);
+  --border: var(--ef-rule); --border-soft: var(--ef-rule); --text: var(--ef-ink); --text-dim: var(--ef-ink-2);
+  --text-faint: var(--ef-ink-2); --accent: var(--ef-ink); --accent-soft: var(--ef-chip);
+  --accent-2: var(--ef-ink); --accent-2-soft: var(--ef-chip); --danger: var(--ef-ink);
+  --chip: var(--ef-chip); --chip-hover: var(--ef-rule); --chip-selected: var(--ef-signal);
+  --header-bg: var(--ef-paper); --row-alt: transparent; --row-hover: var(--ef-chip);
+  --row-tag: var(--ef-chip); --row-xqs: var(--ef-chip);
+  --input-bg: var(--ef-panel); --input-border: var(--ef-rule); --input-focus: var(--ef-ink);
+  --shadow: none; --shadow-soft: none; --max-belt-in: var(--ef-ink); --max-belt-out: var(--ef-ink-2);
+}
+html[data-theme='dark'] body.app-dsp {
+  --bg: var(--ef-paper); --panel: var(--ef-panel); --panel-2: #2a2a2a; --panel-3: #333;
+  --border: var(--ef-rule); --border-soft: var(--ef-rule); --text: var(--ef-ink); --text-dim: var(--ef-ink-2);
+  --text-faint: var(--ef-ink-2); --accent: var(--ef-signal); --accent-soft: rgba(255, 250, 0, .16);
+  --accent-2: var(--ef-signal); --accent-2-soft: rgba(255, 250, 0, .12); --danger: var(--ef-ink);
+  --chip: var(--ef-chip); --chip-hover: #3a3a3a; --chip-selected: var(--ef-signal);
+  --header-bg: var(--ef-paper); --row-alt: transparent; --row-hover: #2a2a2a;
+  --row-tag: var(--ef-chip); --row-xqs: var(--ef-chip);
+  --input-bg: var(--ef-panel); --input-border: var(--ef-rule); --input-focus: var(--ef-signal);
+  --shadow: none; --shadow-soft: none; --max-belt-in: var(--ef-signal); --max-belt-out: var(--ef-ink);
+}
+body.app-dsp { background: var(--ef-paper); color: var(--ef-ink); }
+body.app-dsp .site-header { background: var(--ef-paper); border-bottom: 1px solid var(--ef-rule); }
+body.app-dsp .brand h1 { font-weight: 800; }
+body.app-dsp .sub { color: var(--ef-ink-2); font-family: var(--ef-font-ui); }
+body.app-dsp .ver-notice { background: var(--ef-chip); border: 1px solid var(--ef-rule); color: var(--ef-ink-2); }
+body.app-dsp button, body.app-dsp .btn-add, body.app-dsp input, body.app-dsp select { font-family: var(--ef-font-ui); }
+body.app-dsp .card { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-dsp .card-title { font-weight: 700; }
+
+/* ---------- 硬件行情（hw 自己有一整套变量，覆盖成 ef 值） ---------- */
+body.app-hw {
+  --bg: var(--ef-paper); --card: var(--ef-panel); --line: var(--ef-rule); --text: var(--ef-ink);
+  --muted: var(--ef-ink-2); --accent: var(--ef-ink); --accent-soft: var(--ef-chip);
+  --red: var(--ef-ink); --green: var(--ef-ink-2);
+  --top-bg: var(--ef-paper); --hover: var(--ef-chip); --imgbox: var(--ef-paper);
+  --tag-bg: var(--ef-chip); --tag-text: var(--ef-ink-2); --input-bg: var(--ef-panel); --grid-line: var(--ef-rule);
+}
+body.app-hw .top { border-bottom: 1px solid var(--ef-rule); }
+body.app-hw .top h1 { font-weight: 800; }
+body.app-hw .tab.on { background: var(--ef-signal); color: var(--ef-on-signal); }
+body.app-hw .panel { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-hw .card { background: var(--ef-panel); border: 1px solid var(--ef-rule); }
+body.app-hw .card .price { color: var(--ef-ink); font-family: var(--ef-font-ui); }
+body.app-hw .modal .box { background: var(--ef-panel); }
