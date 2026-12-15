@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   变体卡：标准 standard（yellow / neutral / standard / contours / standard / full）
-  主视觉：工作台格栅线稿，6 格对应 6 个入口
+  主视觉：六个入口连向中心的线稿
   页面类型：首屏展示 + 入口索引（阅读式列表）
 -->
 <html lang="zh-CN" data-ef-variant="standard">
@@ -99,29 +99,36 @@
 
   <figure class="ef-frame">
     <div class="window">
-      <svg viewBox="0 0 400 420" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="工作台线稿：六格入口，编号 01 到 06">
-        <g transform="translate(24 36)">
-          <rect x="0" y="0" width="352" height="330" />
-          <line x1="176" y1="0" x2="176" y2="330" />
-          <line x1="0" y1="110" x2="352" y2="110" />
-          <line x1="0" y1="220" x2="352" y2="220" />
-          <text x="16" y="70" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">01</text>
-          <text x="16" y="96" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">HARDWARE</text>
-          <text x="192" y="70" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">02</text>
-          <text x="192" y="96" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">QUIZ</text>
-          <text x="16" y="180" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">03</text>
-          <text x="16" y="206" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">UI DEMO</text>
-          <text x="192" y="180" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">04</text>
-          <text x="192" y="206" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">UI WIKI</text>
-          <text x="16" y="290" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">05</text>
-          <text x="16" y="316" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">GOOSE</text>
-          <text x="192" y="290" font-family="Saira, sans-serif" font-stretch="125%" font-size="46" font-weight="800" fill="currentColor" stroke="none">06</text>
-          <text x="192" y="316" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="1.5" fill="currentColor" stroke="none">DYSON</text>
+      <svg viewBox="0 0 400 420" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="工作台示意图：六个入口通过连线汇到中心">
+        <g stroke-linecap="square">
+          <line x1="200" y1="210" x2="200" y2="78" />
+          <line x1="200" y1="210" x2="314" y2="144" />
+          <line x1="200" y1="210" x2="314" y2="276" />
+          <line x1="200" y1="210" x2="200" y2="342" />
+          <line x1="200" y1="210" x2="86" y2="276" />
+          <line x1="200" y1="210" x2="86" y2="144" />
+        </g>
+        <circle cx="200" cy="210" r="62" fill="var(--ef-panel)" />
+        <text x="200" y="215" text-anchor="middle" font-family="Saira, sans-serif" font-stretch="125%" font-size="13" letter-spacing="1.4" fill="currentColor" stroke="none">WORKBENCH</text>
+        <g fill="var(--ef-panel)" stroke="currentColor">
+          <path d="M178 56 H222 V92 L214 100 H178 Z" />
+          <path d="M292 122 H336 V158 L328 166 H292 Z" />
+          <path d="M292 254 H336 V290 L328 298 H292 Z" />
+          <path d="M178 320 H222 V356 L214 364 H178 Z" />
+          <path d="M64 254 H108 V290 L100 298 H64 Z" />
+          <path d="M64 122 H108 V158 L100 166 H64 Z" />
+        </g>
+        <g font-family="Saira, sans-serif" font-stretch="125%" font-size="10" letter-spacing="0.6" fill="currentColor" stroke="none" text-anchor="middle">
+          <text x="200" y="84">HW</text>
+          <text x="314" y="148">QUIZ</text>
+          <text x="314" y="280">UI</text>
+          <text x="200" y="346">WIKI</text>
+          <text x="86" y="280">GOOSE</text>
+          <text x="86" y="148">DSP</text>
         </g>
         <text x="24" y="404" font-family="Saira, sans-serif" font-stretch="125%" font-size="11" letter-spacing="2" fill="currentColor" stroke="none">WORKBENCH / 06</text>
       </svg>
     </div>
-    <figcaption class="ef-plate">六格，六个入口，点开不跳走。</figcaption>
   </figure>
 
   <div class="ef-ticker" aria-label="入口">
