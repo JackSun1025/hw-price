@@ -37,9 +37,12 @@
   <script src="./Scripts/blueprint.js"></script>
   <script src="./Scripts/handcraft-link.js?v=2"></script>
   <link rel="stylesheet" type="text/css" href="./Scripts/style.css?v=ui8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light";}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/endfield.css">
+<link rel="stylesheet" href="../../assets/ef-app.css">
 </head>
 
-<body>
+<body class="ef app-dsp">
 
   <!-- 顶部页头 -->
   <header class="site-header">
@@ -481,7 +484,7 @@
       btn.addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('dsq-theme', next);
+        localStorage.setItem('dsq-theme', next);localStorage.setItem('theme', next);
         refresh();
       });
       // 新版（dsqnew）里切了深浅色，这边开着的话也跟着变
