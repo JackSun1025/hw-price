@@ -18,169 +18,263 @@
 </script>
 <script src="assets/variant.js"></script>
 <link rel="stylesheet" href="assets/endfield.css">
-<style>
-  @font-face {
-    font-family: 'Saira Variable';
-    src: url('fonts/Saira.ttf') format('truetype');
-    font-weight: 100 900;
-    font-stretch: 50% 125%;
-    font-display: swap;
-  }
-  :root {
-    --ef-font-ui: 'Saira Variable', 'Saira', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
-    --ef-font-text: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  }
-  /* ---- 首屏 ---- */
-  .hero {
-    --mx: 0;
-    --my: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
-    grid-template-rows: auto 1fr auto auto;
-    column-gap: clamp(1.5rem, 4vw, 3.5rem);
-    min-height: min(44rem, calc(100dvh - 3px));
-    padding-top: 1.25rem;
-    border-bottom: 1px solid var(--ef-rule);
-    overflow: hidden;
-  }
-  .hero > .meta { grid-column: 1; margin: 0; padding-inline: var(--ef-pad); }
-  .hero > .meta > * + *::before { content: '/'; margin-inline: 0.75em; color: var(--ef-rule); }
-  .hero .ef-wordmark { grid-column: 1; align-self: end; margin-top: 2rem; padding-left: var(--ef-pad); }
-  .hero .copy { grid-column: 1; padding: 1.75rem var(--ef-pad) 2.25rem; }
-  .hero .copy p { margin: 0; }
-  .hero .claim { font-size: clamp(1.15rem, 2.2vw, 1.6rem); }
-  .hero .bio { max-width: 30rem; margin-top: 0.9rem !important; color: var(--ef-ink-2); }
-  .hero .ef-actions { margin-top: 1.5rem; }
-  .hero .ef-frame { grid-column: 2; grid-row: 1 / 4; margin: 0 var(--ef-pad) 2.25rem 0; }
-  .hero .ef-frame::before { transform: translate(calc(var(--mx) * 12px), calc(var(--my) * 10px)); }
-  .hero .ef-frame svg {
-    width: 100%; height: 100%;
-    transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -8px));
-    transition: transform 0.4s var(--ef-ease);
-  }
-  .hero .ef-ticker { grid-column: 1 / -1; }
+<link rel="stylesheet" href="assets/home.css">
 
-  /* ---- 入口索引 ---- */
-  .index { padding: clamp(2rem, 4vw, 3rem) var(--ef-pad) 4rem; }
-  .rec-desc { display: block; margin-top: 0.15rem; color: var(--ef-ink-2); font-size: 0.8rem; line-height: 1.5; }
-
-  /* ---- 全屏查看 ---- */
-  .viewer { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; background: var(--ef-paper); }
-  .viewer.on { display: flex; }
-  .viewer .ef-cmdbar { flex: 0 0 auto; align-items: center; justify-content: space-between; }
-  .viewer-body { position: relative; flex: 1; display: flex; min-height: 0; }
-  .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
-  .viewer-state { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; background: var(--ef-paper); }
-  .viewer.loading .viewer-state { display: flex; }
-
-  @media (max-width: 899px) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
-    .hero .ef-frame { grid-column: 1; grid-row: auto; height: auto; aspect-ratio: 400 / 420; margin: 0 calc(var(--ef-pad) + 1rem) 2.25rem var(--ef-pad); }
-  }
-
-  /* ---- 开场 ---- */
-  .intro { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--ef-paper); }
-  html.no-intro .intro { display: none; }
-  .intro > div { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; animation: intro-in 0.4s var(--ef-snap) both; }
-  .intro .en { font-family: var(--ef-font-ui); font-stretch: var(--ef-wider); font-size: 0.8rem; letter-spacing: 0.16em; color: var(--ef-ink-2); }
-  .intro .zh { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: 0.14em; line-height: 1.2; }
-  .intro.out > div { animation: intro-out 0.3s var(--ef-ease) both; }
-  @keyframes intro-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes intro-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
-</style>
 </head>
 <body class="ef ef-contours">
 <div class="intro" id="intro" aria-hidden="true">
-  <div>
-    <span class="en">WORKBENCH</span>
-    <span class="zh">我的工作台</span>
+  <div class="wb-intro-frame">
+    <div class="wb-intro-brand">
+      <span class="wb-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4l4 10 3-7 3 7 4-10" stroke="currentColor" stroke-width="2"/></svg>
+      </span>
+      <span>个人工作台<small>WORKBENCH ↗</small></span>
+    </div>
+    <div class="wb-intro-count"><b>01</b> / 02 / 03</div>
+    <div class="wb-intro-center">
+      <span class="en">FIELD TERMINAL · 06 ENTRIES</span>
+      <h1 class="zh">WORKBENCH</h1>
+      <span class="zh-sub">个人工作台</span>
+      <div class="bar"><i></i></div>
+    </div>
+    <div class="wb-intro-foot">
+      <span>LOADING MODULES</span>
+      <span>WORKBENCH · 2026</span>
+    </div>
   </div>
 </div>
 <div class="ef-tri ef-in-sweep" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<section class="hero" data-hero>
-  <p class="meta ef-field">
-    <time id="today">2026.12.15</time>
-    <span><b data-fx-load>6</b> 个入口</span>
-    <span><b data-fx-load>7</b> 类硬件</span>
-    <span><b data-fx-load>1000</b> 道题</span>
-  </p>
+<header class="wb-top">
+  <a class="wb-brand" href="#top" aria-label="个人工作台 首页">
+    <span class="wb-mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4l4 10 3-7 3 7 4-10" stroke="currentColor" stroke-width="2"/></svg>
+    </span>
+    <span class="wb-brand-t"><b>个人工作台</b><small>WORKBENCH ↗</small></span>
+  </a>
+  <nav class="wb-nav" aria-label="主导航">
+    <a href="#index">入口索引</a>
+    <a href="#hw">硬件行情</a>
+    <a href="#quiz">能力自测</a>
+    <a href="#dsp">戴森球</a>
+  </nav>
+  <div class="wb-status">
+    <span class="wb-clock"><i aria-hidden="true"></i><time id="clock">00:00</time></span>
+    <button class="wb-theme" type="button" data-theme-toggle aria-label="切换深浅色">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/><path d="M7 1.5a5.5 5.5 0 010 11z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
 
-  <h1 class="ef-wordmark">
-    <span class="solid ef-in-drive">WORK</span>
-    <span class="hollow ef-in-drive" style="animation-delay: 140ms" aria-hidden="true">.BENCH</span>
-  </h1>
-
-  <div class="copy">
-    <p class="claim"><span class="ef-marker ef-in-stroke">我的工作台</span></p>
-    <p class="bio">硬件行情、能力自测、UI 组件、UI 知识库、肥鹅合成、戴森球计算器——六个入口，都在这一个页面里，点开不跳走。</p>
-    <p class="ef-actions">
-      <a class="ef-btn go" href="#index">全部入口 <span class="sub">06</span></a>
-      <button class="ef-btn" type="button" data-theme-toggle>深浅</button>
+<section class="hero" id="top" data-hero>
+  <div class="wb-copy">
+    <p class="wb-eyebrow">
+      <time id="today">2026.12.17</time>
+      <span><b data-fx-load>6</b> 个入口</span>
+      <span><b data-fx-load>7</b> 类硬件</span>
+      <span><b data-fx-load>1000</b> 道题</span>
+    </p>
+    <h1 class="wb-wordmark">WORK<span class="dot" aria-hidden="true">·</span>BENCH</h1>
+    <p class="wb-sub">
+      <span class="wb-slash" aria-hidden="true">////</span>
+      <span>个人工作台</span>
+      <span class="en">PERSONAL PORTAL · 6 MODULES</span>
+    </p>
+    <p class="wb-bio">硬件行情、能力自测、UI 组件、UI 知识库、肥鹅合成、戴森球计算器——六个入口，都在这一个页面里，点开不跳走。</p>
+    <p class="wb-actions">
+      <a class="wb-btn primary" href="#index">
+        <span class="ico" aria-hidden="true">▣</span>信息终端<span class="num">06</span><span class="chev" aria-hidden="true">»</span>
+      </a>
+      <button class="wb-btn ghost" type="button" data-theme-toggle>深浅</button>
     </p>
   </div>
 
-  <figure class="ef-frame">
-    <div class="window">
-      <svg viewBox="0 0 400 420" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="自动化走线图案">
-        <g stroke-linecap="square">
-          <path d="M0 84 H130 L154 108 H400" />
-          <path d="M0 132 H206 L228 154 H400" />
-          <path d="M0 180 H86 L110 204 H248 L272 228 H400" />
-          <path d="M0 312 H160 L184 336 H400" />
-          <path d="M0 360 H240 L264 384 H400" />
-          <path d="M64 0 V54 L88 78 V132" />
-          <path d="M332 0 V56 L308 80 V180" />
-          <path d="M400 264 H326 L302 288 H124 V360" />
-          <path d="M180 204 V180" />
+  <figure class="wb-scene-wrap">
+    <svg class="wb-scene" viewBox="0 0 760 660" role="img" aria-label="工作台终端地形插画">
+      <defs>
+        <pattern id="wb-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M32 0H0V32" fill="none" stroke="var(--wb-grid)" stroke-width="0.7"/>
+        </pattern>
+        <pattern id="wb-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="1.6" cy="1.6" r="1.05" fill="var(--wb-ink)" opacity="0.55"/>
+        </pattern>
+      </defs>
+
+      <!-- 底层：纸面网格、大号 06、地形等高线 -->
+      <g class="wb-layer wb-l1">
+        <rect width="760" height="660" fill="var(--wb-scene-paper)"/>
+        <rect width="760" height="660" fill="url(#wb-grid)"/>
+        <text class="wb-big6" x="236" y="432">06</text>
+        <g fill="none" stroke="var(--wb-line)" stroke-width="0.8" opacity="0.55">
+          <path d="M-20 610 C120 560 200 600 330 560 S560 610 780 556"/>
+          <path d="M-20 640 C140 590 230 630 360 590 S600 640 780 590"/>
+          <path d="M-20 580 C100 530 190 560 320 524 S520 570 640 520"/>
+          <path d="M40 660 C160 620 260 650 420 612 S640 650 780 612"/>
+          <path d="M120 470 C200 452 250 470 310 448 S410 470 470 450"/>
         </g>
-        <g fill="currentColor" stroke="none">
-          <rect x="126" y="80" width="8" height="8" />
-          <rect x="202" y="128" width="8" height="8" />
-          <rect x="82" y="176" width="8" height="8" />
-          <rect x="156" y="308" width="8" height="8" />
-          <rect x="236" y="356" width="8" height="8" />
-          <rect x="60" y="0" width="8" height="8" />
-          <rect x="328" y="0" width="8" height="8" />
-          <rect x="120" y="356" width="8" height="8" />
+      </g>
+
+      <!-- 太阳与轨道 -->
+      <g class="wb-layer wb-l2">
+        <g transform="rotate(-18 470 236)">
+          <ellipse cx="470" cy="236" rx="300" ry="90" fill="none" stroke="var(--wb-line)" stroke-width="1" opacity="0.8"/>
+          <ellipse cx="470" cy="236" rx="262" ry="72" fill="none" stroke="var(--ef-ink)" stroke-width="1" stroke-dasharray="3 7" opacity="0.55"/>
+          <ellipse cx="470" cy="236" rx="214" ry="52" fill="none" stroke="var(--ef-ink)" stroke-width="0.8" opacity="0.35"/>
+          <ellipse cx="470" cy="236" rx="300" ry="90" fill="none" stroke="var(--wb-sun)" stroke-width="4" stroke-dasharray="230 1200" stroke-linecap="round"/>
         </g>
-        <g>
-          <circle cx="130" cy="132" r="3.5" />
-          <circle cx="206" cy="180" r="3.5" />
-          <circle cx="332" cy="180" r="3.5" />
-          <circle cx="160" cy="312" r="3.5" />
-          <circle cx="264" cy="360" r="3.5" />
+        <circle cx="470" cy="232" r="94" fill="var(--wb-sun)"/>
+        <circle cx="470" cy="232" r="94" fill="url(#wb-dots)" opacity="0.35"/>
+        <circle cx="470" cy="232" r="100" fill="none" stroke="var(--ef-ink)" stroke-width="1" opacity="0.25"/>
+        <g class="wb-svg-tiny" text-anchor="middle">
+          <text x="470" y="118">090</text>
+          <text x="252" y="276">180</text>
+          <text x="688" y="276">000</text>
+          <text x="470" y="374">270</text>
         </g>
-        <g stroke-dasharray="3 5">
-          <path d="M0 240 H48" />
-          <path d="M352 312 H400" />
-          <path d="M200 420 V392" />
+        <circle cx="212" cy="300" r="5" fill="var(--wb-ink)"/>
+        <circle cx="212" cy="300" r="10" fill="none" stroke="var(--wb-ink)" stroke-width="1" opacity="0.4"/>
+        <circle cx="684" cy="140" r="4" fill="var(--wb-sun)" stroke="var(--wb-ink)" stroke-width="1"/>
+      </g>
+
+      <!-- 远景山脊 -->
+      <g class="wb-layer wb-l3">
+        <path d="M0 512 L70 480 L130 496 L210 452 L280 486 L360 460 L440 500 L520 468 L610 498 L700 462 L760 478 V660 H0 Z" fill="var(--wb-far)" stroke="var(--wb-line)" stroke-width="0.8" opacity="0.9"/>
+        <path d="M0 540 L90 505 L170 528 L260 494 L340 522 L430 502 L520 534 L600 512 L690 536 L760 512 V660 H0 Z" fill="var(--wb-mid)" opacity="0.7"/>
+        <g fill="none" stroke="var(--wb-line)" stroke-width="0.7" opacity="0.45">
+          <path d="M20 528 C110 498 180 522 270 492 S420 520 500 504"/>
+          <path d="M-10 552 C120 518 220 546 320 516 S520 546 620 520"/>
         </g>
-      </svg>
-    </div>
+      </g>
+
+      <!-- 中景：岩台、终端建筑与轨道桥 -->
+      <g class="wb-layer wb-l4">
+        <path d="M300 600 C340 560 380 535 430 512 L470 486 L520 474 L560 490 L610 470 L660 486 L700 470 L760 488 V660 H300 Z" fill="var(--wb-near)" stroke="var(--wb-line)" stroke-width="1"/>
+        <path d="M430 512 L470 486 L520 474 L540 520 L500 560 L430 600 Z" fill="var(--wb-dark)" opacity="0.35"/>
+        <path d="M560 490 L610 470 L660 486 L640 540 L600 580 L540 560 Z" fill="var(--wb-dark)" opacity="0.25"/>
+
+        <!-- 主控塔 -->
+        <path d="M588 356 H646 L660 370 V540 H588 Z" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1.1"/>
+        <rect x="598" y="374" width="34" height="118" fill="var(--wb-far)" stroke="var(--wb-line)" stroke-width="0.8"/>
+        <path d="M598 392 H632 M598 410 H632 M598 428 H632 M598 446 H632 M598 464 H632" stroke="var(--wb-line)" stroke-width="0.7"/>
+        <rect x="644" y="372" width="8" height="104" fill="var(--wb-sun)"/>
+        <path d="M604 296 H636 L644 308 V356 H604 Z" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1.1"/>
+        <path d="M612 314 H628 M612 328 H628 M612 342 H628" stroke="var(--ef-ink)" stroke-width="0.9" opacity="0.6"/>
+        <path d="M624 296 V206 M614 250 H634 M617 268 H631" fill="none" stroke="var(--ef-ink)" stroke-width="1.4"/>
+        <ellipse cx="602" cy="232" rx="12" ry="5" transform="rotate(-35 602 232)" fill="var(--wb-far)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M602 234 L622 244" stroke="var(--ef-ink)" stroke-width="1"/>
+        <circle class="wb-beacon" cx="624" cy="204" r="3.6" fill="var(--wb-sun)" stroke="var(--ef-ink)" stroke-width="1"/>
+
+        <!-- 信号塔 -->
+        <path d="M512 336 H540 V540 H512 Z" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M508 336 H544 L536 322 H516 Z" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M528 322 V262 M520 284 H536 M522 300 H534" fill="none" stroke="var(--ef-ink)" stroke-width="1.3"/>
+        <circle class="wb-beacon" cx="528" cy="260" r="3" fill="var(--wb-sun)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <rect x="520" y="368" width="10" height="44" fill="var(--wb-sun)"/>
+        <path d="M512 430 H540 M512 452 H540 M512 474 H540" stroke="var(--wb-line)" stroke-width="0.8"/>
+
+        <!-- 低层机房 -->
+        <rect x="438" y="438" width="62" height="102" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M438 452 H500" stroke="var(--wb-line)" stroke-width="0.8"/>
+        <rect x="466" y="492" width="22" height="48" fill="var(--wb-sun)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M444 466 H460 M444 478 H460 M444 490 H460" stroke="var(--wb-line)" stroke-width="0.8"/>
+
+        <!-- 管线 -->
+        <path d="M500 430 H512 M540 400 H588 M500 486 L512 474" fill="none" stroke="var(--ef-ink)" stroke-width="1.1"/>
+        <path class="wb-dash" d="M438 452 H500 V430 H512" fill="none" stroke="var(--wb-line)" stroke-width="1" stroke-dasharray="4 5"/>
+
+        <!-- 轨道桥 -->
+        <path d="M0 548 C120 538 230 528 330 546 L330 560 C230 542 120 552 0 562 Z" fill="var(--wb-mid)" stroke="var(--ef-ink)" stroke-width="1"/>
+        <rect x="54" y="558" width="10" height="46" fill="var(--wb-near)" stroke="var(--wb-line)" stroke-width="0.7"/>
+        <rect x="154" y="549" width="10" height="48" fill="var(--wb-near)" stroke="var(--wb-line)" stroke-width="0.7"/>
+        <rect x="264" y="549" width="10" height="44" fill="var(--wb-near)" stroke="var(--wb-line)" stroke-width="0.7"/>
+        <path d="M0 545 C120 535 230 525 330 543" fill="none" stroke="var(--ef-ink)" stroke-width="1.6"/>
+        <g transform="translate(150 512) rotate(-2)">
+          <path d="M0 6 L60 6 L70 14 L70 26 H0 Z" fill="var(--ef-panel)" stroke="var(--ef-ink)" stroke-width="1.2"/>
+          <path d="M0 20 H70 V26 H0 Z" fill="var(--wb-sun)"/>
+          <rect x="8" y="11" width="10" height="7" fill="var(--ef-ink)"/>
+          <rect x="23" y="11" width="10" height="7" fill="var(--ef-ink)"/>
+          <rect x="38" y="11" width="10" height="7" fill="var(--ef-ink)"/>
+          <rect x="78" y="6" width="42" height="20" fill="var(--ef-panel)" stroke="var(--ef-ink)" stroke-width="1.2"/>
+          <rect x="78" y="20" width="42" height="6" fill="var(--wb-sun)"/>
+          <rect x="85" y="11" width="10" height="7" fill="var(--ef-ink)"/>
+          <rect x="100" y="11" width="10" height="7" fill="var(--ef-ink)"/>
+        </g>
+      </g>
+
+      <!-- 前景水面与 HUD -->
+      <g class="wb-layer wb-l5">
+        <path d="M0 606 C140 592 260 612 400 600 S650 612 760 598 V660 H0 Z" fill="var(--wb-far)" stroke="var(--wb-line)" stroke-width="0.8"/>
+        <g fill="none" stroke="var(--wb-line)" stroke-width="0.9" opacity="0.5">
+          <path d="M60 622 C200 612 320 628 470 616 S680 628 760 618"/>
+          <path d="M20 642 C170 632 300 648 460 636 S680 648 760 640"/>
+        </g>
+        <ellipse cx="470" cy="640" rx="74" ry="8" fill="var(--wb-sun)" opacity="0.22"/>
+
+        <g fill="none" stroke="var(--ef-ink)" stroke-width="1" opacity="0.7">
+          <path d="M40 46 h14 M40 46 v14"/>
+          <path d="M720 46 h-14 M720 46 v14"/>
+          <path d="M40 614 h14 M40 614 v-14"/>
+          <path d="M720 614 h-14 M720 614 v-14"/>
+          <path d="M96 96 h10 M101 91 v10"/>
+          <circle cx="101" cy="96" r="3"/>
+        </g>
+        <path d="M300 44 V54 M320 46 V52 M340 44 V54 M360 46 V52 M380 44 V54 M400 46 V52 M420 44 V54 M440 46 V52 M460 44 V54 M480 46 V52 M500 44 V54 M520 46 V52 M540 44 V54 M560 46 V52 M580 44 V54 M600 46 V52 M620 44 V54" stroke="var(--ef-ink)" stroke-width="0.8" opacity="0.45"/>
+        <text class="wb-svg-label" x="54" y="94">FIELD TERMINAL</text>
+        <text class="wb-svg-tiny" x="54" y="108">WORKBENCH // 06</text>
+        <path d="M648 244 L690 214 H744" fill="none" stroke="var(--ef-ink)" stroke-width="1"/>
+        <circle cx="648" cy="244" r="2.5" fill="var(--ef-ink)"/>
+        <text class="wb-svg-label" x="690" y="206" text-anchor="middle">RELAY 01</text>
+        <text class="wb-svg-tiny" x="690" y="228" text-anchor="middle">ONLINE</text>
+        <text class="wb-svg-tiny" x="742" y="588" text-anchor="end">NODE 06 · SECTOR 31</text>
+        <path d="M54 626 H114" stroke="var(--ef-ink)" stroke-width="1"/>
+        <path d="M54 621 V631 M84 623 V629 M114 621 V631" stroke="var(--ef-ink)" stroke-width="1"/>
+        <text class="wb-svg-tiny" x="122" y="630">1 : 06</text>
+      </g>
+    </svg>
   </figure>
 
-  <div class="ef-ticker" aria-label="入口">
-    <div class="track">
-      <ul>
-        <li><a href="#hw"><b>No.01</b>硬件行情</a></li>
-        <li><a href="#quiz"><b>No.02</b>能力自测</a></li>
-        <li><a href="#ui"><b>No.03</b>UI 组件</a></li>
-        <li><a href="#uikb"><b>No.04</b>UI 知识库</a></li>
-        <li><a href="#goose"><b>No.05</b>肥鹅合成</a></li>
-        <li><a href="#dsp"><b>No.06</b>戴森球</a></li>
-      </ul>
-      <ul aria-hidden="true">
-        <li><a href="#hw" tabindex="-1"><b>No.01</b>硬件行情</a></li>
-        <li><a href="#quiz" tabindex="-1"><b>No.02</b>能力自测</a></li>
-        <li><a href="#ui" tabindex="-1"><b>No.03</b>UI 组件</a></li>
-        <li><a href="#uikb" tabindex="-1"><b>No.04</b>UI 知识库</a></li>
-        <li><a href="#goose" tabindex="-1"><b>No.05</b>肥鹅合成</a></li>
-        <li><a href="#dsp" tabindex="-1"><b>No.06</b>戴森球</a></li>
-      </ul>
-    </div>
+  <div class="wb-route">
+    <a class="wb-route-all" href="#index">
+      <svg viewBox="0 0 84 26" fill="none" aria-hidden="true">
+        <path d="M1 22 H14 L20 13 H34 L40 19 H56 L62 9 H74 L80 14 H83" stroke="var(--ef-ink)" stroke-width="1.3"/>
+        <path d="M1 18 H30" stroke="var(--wb-sun)" stroke-width="2.4" opacity="0.9"/>
+        <circle cx="20" cy="13" r="2" fill="var(--ef-ink)"/>
+        <circle cx="62" cy="9" r="2" fill="var(--ef-ink)"/>
+      </svg>
+      <span class="route-txt">全线地形 ↗</span>
+    </a>
+    <ol class="wb-stations" aria-label="入口站点">
+      <li><a href="#hw"><b>01</b>硬件行情</a></li>
+      <li><a href="#quiz"><b>02</b>能力自测</a></li>
+      <li><a href="#ui"><b>03</b>UI 组件</a></li>
+      <li><a href="#uikb"><b>04</b>UI 知识库</a></li>
+      <li><a href="#goose"><b>05</b>肥鹅合成</a></li>
+      <li><a href="#dsp"><b>06</b>戴森球</a></li>
+    </ol>
+    <a class="wb-route-more" href="#index">全部入口 <span>06</span></a>
   </div>
 </section>
+
+<div class="ef-ticker" aria-label="入口">
+  <div class="track">
+    <ul>
+      <li><a href="#hw"><b>No.01</b>硬件行情</a></li>
+      <li><a href="#quiz"><b>No.02</b>能力自测</a></li>
+      <li><a href="#ui"><b>No.03</b>UI 组件</a></li>
+      <li><a href="#uikb"><b>No.04</b>UI 知识库</a></li>
+      <li><a href="#goose"><b>No.05</b>肥鹅合成</a></li>
+      <li><a href="#dsp"><b>No.06</b>戴森球</a></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li><a href="#hw" tabindex="-1"><b>No.01</b>硬件行情</a></li>
+      <li><a href="#quiz" tabindex="-1"><b>No.02</b>能力自测</a></li>
+      <li><a href="#ui" tabindex="-1"><b>No.03</b>UI 组件</a></li>
+      <li><a href="#uikb" tabindex="-1"><b>No.04</b>UI 知识库</a></li>
+      <li><a href="#goose" tabindex="-1"><b>No.05</b>肥鹅合成</a></li>
+      <li><a href="#dsp" tabindex="-1"><b>No.06</b>戴森球</a></li>
+    </ul>
+  </div>
+</div>
 
 <section class="index" id="index">
   <p class="ef-eyebrow slash">Index</p>
@@ -249,6 +343,13 @@
   const now = new Date();
   document.getElementById('today').textContent =
     now.getFullYear() + '.' + String(now.getMonth() + 1).padStart(2, '0') + '.' + String(now.getDate()).padStart(2, '0');
+  const clockEl = document.getElementById('clock');
+  const tickClock = () => {
+    const d = new Date();
+    clockEl.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  };
+  tickClock();
+  setInterval(tickClock, 20000);
 
   // 入口
   const APPS = {
