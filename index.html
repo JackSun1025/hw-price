@@ -340,8 +340,11 @@
     if (e.key === 'Escape' && viewer.classList.contains('on')) { location.hash = ''; }
   });
   sync();
+</script>
 
+<script>
   // 开场：字上浮淡入 → 停 → 上浮淡出 → 圆形揭示进入工作台
+  // （独立于 module，就算 fx.js 加载慢/失败也能自己结束）
   (function introPlay() {
     const el = document.getElementById('intro');
     if (!el) return;
