@@ -10,7 +10,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>工作台 · Workbench</title>
 <script>
-  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  try {
+    const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t;
+    if (sessionStorage.getItem('intro-seen') === '1' || location.hash.length > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches)
+      document.documentElement.classList.add('no-intro');
+  } catch {}
 </script>
 <script src="assets/variant.js"></script>
 <link rel="stylesheet" href="assets/endfield.css">
@@ -73,9 +77,25 @@
     .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; }
     .hero .ef-frame { grid-column: 1; grid-row: auto; height: auto; aspect-ratio: 400 / 420; margin: 0 calc(var(--ef-pad) + 1rem) 2.25rem var(--ef-pad); }
   }
+
+  /* ---- 开场 ---- */
+  .intro { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: var(--ef-paper); }
+  html.no-intro .intro { display: none; }
+  .intro > div { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; animation: intro-in 0.4s var(--ef-snap) both; }
+  .intro .en { font-family: var(--ef-font-ui); font-stretch: var(--ef-wider); font-size: 0.8rem; letter-spacing: 0.16em; color: var(--ef-ink-2); }
+  .intro .zh { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: 0.14em; line-height: 1.2; }
+  .intro.out > div { animation: intro-out 0.3s var(--ef-ease) both; }
+  @keyframes intro-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes intro-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px); } }
 </style>
 </head>
 <body class="ef ef-contours">
+<div class="intro" id="intro" aria-hidden="true">
+  <div>
+    <span class="en">WORKBENCH</span>
+    <span class="zh">我的工作台</span>
+  </div>
+</div>
 <div class="ef-tri ef-in-sweep" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <section class="hero" data-hero>
@@ -320,6 +340,28 @@
     if (e.key === 'Escape' && viewer.classList.contains('on')) { location.hash = ''; }
   });
   sync();
+
+  // 开场：字上浮淡入 → 停 → 上浮淡出 → 圆形揭示进入工作台
+  (function introPlay() {
+    const el = document.getElementById('intro');
+    if (!el) return;
+    if (document.documentElement.classList.contains('no-intro')) { el.remove(); return; }
+    setTimeout(() => { el.classList.add('out'); }, 1400);
+    setTimeout(() => {
+      try { sessionStorage.setItem('intro-seen', '1'); } catch {}
+      if (!document.startViewTransition) { el.remove(); return; }
+      const root = document.documentElement;
+      root.classList.add('ef-theming');
+      const tr = document.startViewTransition(() => { el.remove(); });
+      tr.ready.then(() => {
+        root.animate(
+          { clipPath: ['circle(0 at 50% 50%)', 'circle(150% at 50% 50%)'] },
+          { duration: 600, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+        );
+      });
+      tr.finished.finally(() => root.classList.remove('ef-theming'));
+    }, 1700);
+  })();
 </script>
 </body>
 </html>
