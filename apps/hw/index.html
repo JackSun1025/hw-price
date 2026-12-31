@@ -49,6 +49,9 @@
   .card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card .name { font-size: 12.5px; line-height: 1.45; color: var(--text); height: 36px; overflow: hidden; opacity: .9; }
   .card .price { color: var(--red); font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+  .card .price-src { font-size: 10.5px; color: var(--muted); margin-left: 6px; font-weight: 400; }
+  .card .subsidy { font-size: 10.5px; color: var(--muted); margin-top: -4px; line-height: 1.4; }
+  .note { font-size: 11px; color: var(--muted); margin: -4px 0 12px; line-height: 1.5; }
   .card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .card .tag { font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: var(--tag-bg); color: var(--tag-text); }
   .card .links { display: flex; gap: 12px; margin-top: auto; }
@@ -89,6 +92,7 @@
     </div>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="note">价格为 ZOL 参考报价，不是京东/天猫到手价，未含券、Plus、地区差异；国补按 15% / 25% 粗估，实际以结算页为准。</div>
   <div class="grid" id="grid"></div>
 </div>
 <div class="modal" id="modal">
@@ -182,8 +186,8 @@ function buildFilters(rows) {
   const brands = [...new Set(rows.map(r => r.brand))].sort();
   const params = PARAMS[curCat] || {};
   let html = `<div class="fgroup"><label>品牌</label><select id="f-brand"><option value="">全部</option>${brands.map(b=>`<option>${b}</option>`).join('')}</select></div>`;
-  html += `<div class="fgroup"><label>价格下限</label><input id="f-min" type="number" placeholder="¥0"></div>`;
-  html += `<div class="fgroup"><label>价格上限</label><input id="f-max" type="number" placeholder="不限"></div>`;
+  html += `<div class="fgroup"><label>参考价下限</label><input id="f-min" type="number" placeholder="¥0"></div>`;
+  html += `<div class="fgroup"><label>参考价上限</label><input id="f-max" type="number" placeholder="不限"></div>`;
   for (const key of Object.keys(params)) {
     const vals = [...new Set(rows.map(r => r.params[key]).filter(Boolean))].sort();
     if (vals.length > 1) html += `<div class="fgroup"><label>${key}</label><select id="p-${key}"><option value="">全部</option>${vals.map(v=>`<option>${v}</option>`).join('')}</select></div>`;
@@ -226,7 +230,7 @@ function render() {
   const catName = (CATS.find(c => c[0] === curCat) || [])[1] || curCat;
   allRows = filterRows(curCat);
   buildFilters(allRows);
-  document.getElementById('meta').textContent = `数据 ${DATA._date} · ${catName}（已按"超过现有设备"筛选）`;
+  document.getElementById('meta').textContent = `数据 ${DATA._date} · ${catName}（ZOL 参考价，非京东到手价）`;
   applyFilters();
   drawHistory();
 }
@@ -243,7 +247,8 @@ function renderList(list) {
       <div class="imgbox">${img}</div>
       <div class="body">
         <div class="name">${r.name.slice(0, 70)}</div>
-        <div class="price">¥${r.price}</div>
+        <div><span class="price">¥${r.price}</span><span class="price-src">ZOL 参考价</span></div>
+        <div class="subsidy">国补粗估：15% ≈ ¥${Math.round(r.price * 0.85)} · 25% ≈ ¥${Math.round(r.price * 0.75)}</div>
         <div class="tags">${tags}</div>
         <div class="links">
           <a href="${r.url}" target="_blank" rel="noopener">商品详情 →</a>
